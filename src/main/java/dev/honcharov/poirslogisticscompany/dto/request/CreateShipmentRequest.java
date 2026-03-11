@@ -14,9 +14,6 @@ public record CreateShipmentRequest(
         @NotNull(message = "Client ID is required")
         Long clientId,
 
-        @NotNull(message = "Shipment status is required")
-        Status status,
-
         @NotNull(message = "List of route stops is required")
         @ConsecutiveStopOrder
         @Valid

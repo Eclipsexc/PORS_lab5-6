@@ -19,7 +19,6 @@ import java.util.List;
 public class TransportServiceImpl implements TransportService {
 
     private final TransportRepository transportRepository;
-    private final WarehouseRepository warehouseRepository;
     private final TransportMapper transportMapper;
 
     @Override
@@ -42,12 +41,8 @@ public class TransportServiceImpl implements TransportService {
     public TransportResponse create(
             CreateTransportRequest dto
     ) {
-        Warehouse currentWarehouse = warehouseRepository.findById(dto.currentWarehouseId())
-                    .orElseThrow(() -> new NotFoundException("Warehouse not found with id: " + dto.currentWarehouseId()));
-
         Transport transport = Transport.builder()
                 .registrationNumber(dto.registrationNumber())
-                .currentWarehouse(currentWarehouse)
                 .build();
 
         return transportMapper.toResponse(transportRepository.save(transport));

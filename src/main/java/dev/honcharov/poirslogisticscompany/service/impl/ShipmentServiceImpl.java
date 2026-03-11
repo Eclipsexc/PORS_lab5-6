@@ -61,7 +61,7 @@ public class ShipmentServiceImpl implements ShipmentService {
         Shipment shipment = Shipment.builder()
                 .shipmentUUID(UUID.randomUUID())
                 .client(client)
-                .status(dto.status())
+                .status(Status.PENDING)
                 .build();
 
         client.getShipments().add(shipment);

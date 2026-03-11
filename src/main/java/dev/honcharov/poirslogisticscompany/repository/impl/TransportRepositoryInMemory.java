@@ -15,6 +15,8 @@ public class TransportRepositoryInMemory implements TransportRepository {
 
     public TransportRepositoryInMemory() {
         database = new CopyOnWriteArrayList<>();
+
+        initDatabase();
     }
 
     @Override
@@ -33,5 +35,13 @@ public class TransportRepositoryInMemory implements TransportRepository {
     public Transport save(Transport transport) {
         database.add(transport);
         return transport;
+    }
+
+    private void initDatabase() {
+        save(Transport.builder().registrationNumber("АА1234ВВ").build());
+        save(Transport.builder().registrationNumber("ВС5678КМ").build());
+        save(Transport.builder().registrationNumber("КА9012НО").build());
+        save(Transport.builder().registrationNumber("ОР3456ТУ").build());
+        save(Transport.builder().registrationNumber("НМ7890ФХ").build());
     }
 }

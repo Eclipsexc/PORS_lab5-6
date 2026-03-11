@@ -1,5 +1,6 @@
 package dev.honcharov.poirslogisticscompany.repository.impl;
 
+import dev.honcharov.poirslogisticscompany.model.OperatedCities;
 import dev.honcharov.poirslogisticscompany.model.Warehouse;
 import dev.honcharov.poirslogisticscompany.repository.WarehouseRepository;
 import org.springframework.stereotype.Component;
@@ -18,6 +19,8 @@ public class WarehouseRepositoryInMemory implements WarehouseRepository {
     public WarehouseRepositoryInMemory() {
         database = new CopyOnWriteArrayList<>();
         idSequence = new AtomicLong(1);
+
+        initDatabase();
     }
 
     @Override
@@ -37,5 +40,16 @@ public class WarehouseRepositoryInMemory implements WarehouseRepository {
         warehouse.setId(idSequence.getAndIncrement());
         database.add(warehouse);
         return warehouse;
+    }
+
+    private void initDatabase() {
+        save(Warehouse.builder().city(OperatedCities.LVIV).build());
+        save(Warehouse.builder().city(OperatedCities.LUTSK).build());
+        save(Warehouse.builder().city(OperatedCities.KYIV).build());
+        save(Warehouse.builder().city(OperatedCities.KHARKIV).build());
+        save(Warehouse.builder().city(OperatedCities.DNIPRO).build());
+        save(Warehouse.builder().city(OperatedCities.ODESA).build());
+        save(Warehouse.builder().city(OperatedCities.ZAPORIZHIA).build());
+        save(Warehouse.builder().city(OperatedCities.POLTAVA).build());
     }
 }
