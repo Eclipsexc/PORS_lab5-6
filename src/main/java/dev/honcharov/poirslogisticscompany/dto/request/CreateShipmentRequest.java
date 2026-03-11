@@ -11,10 +11,10 @@ import java.util.List;
 public record CreateShipmentRequest(
 
         @NotNull(message = "Receiver ID is required")
-        Long receiverClientId,
+        Long receiverId,
 
         @NotNull(message = "Sender ID is required")
-        Long senderClientId,
+        Long senderId,
 
         @NotNull(message = "List of route stops is required")
         @ConsecutiveStopOrder

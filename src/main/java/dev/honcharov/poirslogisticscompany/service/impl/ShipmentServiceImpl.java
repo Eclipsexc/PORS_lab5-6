@@ -64,11 +64,11 @@ public class ShipmentServiceImpl implements ShipmentService {
     public ShipmentResponse create(
             CreateShipmentRequest dto
     ) {
-        Client receiver = clientRepository.findById(dto.receiverClientId())
-                .orElseThrow(() -> new NotFoundException("Receiver not found with id: " + dto.receiverClientId()));
+        Client receiver = clientRepository.findById(dto.receiverId())
+                .orElseThrow(() -> new NotFoundException("Receiver not found with id: " + dto.receiverId()));
 
-        Client sender = clientRepository.findById(dto.senderClientId())
-                .orElseThrow(() -> new NotFoundException("Sender not found with id: " + dto.senderClientId()));
+        Client sender = clientRepository.findById(dto.senderId())
+                .orElseThrow(() -> new NotFoundException("Sender not found with id: " + dto.senderId()));
 
         Shipment shipment = Shipment.builder()
                 .shipmentUUID(UUID.randomUUID())
