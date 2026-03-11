@@ -1,7 +1,7 @@
 package dev.honcharov.poirslogisticscompany.repository.impl;
 
-import dev.honcharov.poirslogisticscompany.model.OperatedCities;
-import dev.honcharov.poirslogisticscompany.model.Warehouse;
+import dev.honcharov.poirslogisticscompany.entity.OperatedCities;
+import dev.honcharov.poirslogisticscompany.entity.Warehouse;
 import dev.honcharov.poirslogisticscompany.repository.WarehouseRepository;
 import org.springframework.stereotype.Component;
 

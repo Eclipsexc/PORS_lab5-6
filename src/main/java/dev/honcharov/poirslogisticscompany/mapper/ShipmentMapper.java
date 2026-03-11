@@ -3,8 +3,8 @@ package dev.honcharov.poirslogisticscompany.mapper;
 import dev.honcharov.poirslogisticscompany.dto.response.RouteResponse;
 import dev.honcharov.poirslogisticscompany.dto.response.RouteStopResponse;
 import dev.honcharov.poirslogisticscompany.dto.response.ShipmentResponse;
-import dev.honcharov.poirslogisticscompany.model.Route;
-import dev.honcharov.poirslogisticscompany.model.Shipment;
+import dev.honcharov.poirslogisticscompany.entity.Route;
+import dev.honcharov.poirslogisticscompany.entity.Shipment;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

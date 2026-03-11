@@ -1,6 +1,6 @@
 package dev.honcharov.poirslogisticscompany.dto.response;
 
-import dev.honcharov.poirslogisticscompany.model.Status;
+import dev.honcharov.poirslogisticscompany.entity.Status;
 
 import java.util.UUID;
 

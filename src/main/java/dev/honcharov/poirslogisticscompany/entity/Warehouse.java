@@ -1,4 +1,4 @@
-package dev.honcharov.poirslogisticscompany.model;
+package dev.honcharov.poirslogisticscompany.entity;
 
 import lombok.Builder;
 import lombok.Getter;

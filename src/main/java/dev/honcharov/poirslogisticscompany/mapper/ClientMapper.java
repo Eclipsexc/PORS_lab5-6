@@ -1,7 +1,7 @@
 package dev.honcharov.poirslogisticscompany.mapper;
 
 import dev.honcharov.poirslogisticscompany.dto.response.ClientResponse;
-import dev.honcharov.poirslogisticscompany.model.Client;
+import dev.honcharov.poirslogisticscompany.entity.Client;
 import org.springframework.stereotype.Component;
 
 @Component

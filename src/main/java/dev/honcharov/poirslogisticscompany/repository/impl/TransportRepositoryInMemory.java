@@ -1,6 +1,6 @@
 package dev.honcharov.poirslogisticscompany.repository.impl;
 
-import dev.honcharov.poirslogisticscompany.model.Transport;
+import dev.honcharov.poirslogisticscompany.entity.Transport;
 import dev.honcharov.poirslogisticscompany.repository.TransportRepository;
 import org.springframework.stereotype.Component;
 

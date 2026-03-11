@@ -4,7 +4,7 @@ import dev.honcharov.poirslogisticscompany.dto.request.CreateTransportRequest;
 import dev.honcharov.poirslogisticscompany.dto.response.TransportResponse;
 import dev.honcharov.poirslogisticscompany.exception.NotFoundException;
 import dev.honcharov.poirslogisticscompany.mapper.TransportMapper;
-import dev.honcharov.poirslogisticscompany.model.Transport;
+import dev.honcharov.poirslogisticscompany.entity.Transport;
 import dev.honcharov.poirslogisticscompany.repository.TransportRepository;
 import dev.honcharov.poirslogisticscompany.service.TransportService;
 import lombok.RequiredArgsConstructor;

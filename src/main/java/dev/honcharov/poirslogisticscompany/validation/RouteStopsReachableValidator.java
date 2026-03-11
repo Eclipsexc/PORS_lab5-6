@@ -2,9 +2,9 @@ package dev.honcharov.poirslogisticscompany.validation;
 
 import dev.honcharov.poirslogisticscompany.dto.request.CreateRouteStopRequest;
 import dev.honcharov.poirslogisticscompany.dto.request.CreateShipmentRequest;
-import dev.honcharov.poirslogisticscompany.model.OperatedCities;
-import dev.honcharov.poirslogisticscompany.model.Road;
-import dev.honcharov.poirslogisticscompany.model.Warehouse;
+import dev.honcharov.poirslogisticscompany.entity.OperatedCities;
+import dev.honcharov.poirslogisticscompany.entity.Road;
+import dev.honcharov.poirslogisticscompany.entity.Warehouse;
 import dev.honcharov.poirslogisticscompany.repository.CityGraphRepository;
 import dev.honcharov.poirslogisticscompany.repository.WarehouseRepository;
 import jakarta.validation.ConstraintValidator;

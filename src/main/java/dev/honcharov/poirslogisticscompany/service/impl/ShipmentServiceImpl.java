@@ -5,7 +5,7 @@ import dev.honcharov.poirslogisticscompany.dto.request.CreateShipmentRequest;
 import dev.honcharov.poirslogisticscompany.dto.response.ShipmentResponse;
 import dev.honcharov.poirslogisticscompany.exception.NotFoundException;
 import dev.honcharov.poirslogisticscompany.mapper.ShipmentMapper;
-import dev.honcharov.poirslogisticscompany.model.*;
+import dev.honcharov.poirslogisticscompany.entity.*;
 import dev.honcharov.poirslogisticscompany.repository.ClientRepository;
 import dev.honcharov.poirslogisticscompany.repository.ShipmentRepository;
 import dev.honcharov.poirslogisticscompany.repository.WarehouseRepository;

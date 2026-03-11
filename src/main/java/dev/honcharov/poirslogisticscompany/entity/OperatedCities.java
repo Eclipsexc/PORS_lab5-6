@@ -1,4 +1,4 @@
-package dev.honcharov.poirslogisticscompany.model;
+package dev.honcharov.poirslogisticscompany.entity;
 
 public enum OperatedCities {
     LVIV,

@@ -4,7 +4,7 @@ import dev.honcharov.poirslogisticscompany.dto.request.CreateWarehouseRequest;
 import dev.honcharov.poirslogisticscompany.dto.response.WarehouseResponse;
 import dev.honcharov.poirslogisticscompany.exception.NotFoundException;
 import dev.honcharov.poirslogisticscompany.mapper.WarehouseMapper;
-import dev.honcharov.poirslogisticscompany.model.Warehouse;
+import dev.honcharov.poirslogisticscompany.entity.Warehouse;
 import dev.honcharov.poirslogisticscompany.repository.WarehouseRepository;
 import dev.honcharov.poirslogisticscompany.service.WarehouseService;
 import lombok.RequiredArgsConstructor;

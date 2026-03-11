@@ -1,6 +1,6 @@
 package dev.honcharov.poirslogisticscompany.repository;
 
-import dev.honcharov.poirslogisticscompany.model.Warehouse;
+import dev.honcharov.poirslogisticscompany.entity.Warehouse;
 
 import java.util.List;
 import java.util.Optional;

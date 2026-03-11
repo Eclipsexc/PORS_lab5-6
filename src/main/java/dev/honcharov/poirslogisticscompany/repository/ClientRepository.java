@@ -1,6 +1,6 @@
 package dev.honcharov.poirslogisticscompany.repository;
 
-import dev.honcharov.poirslogisticscompany.model.Client;
+import dev.honcharov.poirslogisticscompany.entity.Client;
 
 import java.util.List;
 import java.util.Optional;
