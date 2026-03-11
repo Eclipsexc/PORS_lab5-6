@@ -31,9 +31,16 @@ public class ShipmentRepositoryInMemory implements ShipmentRepository {
     }
 
     @Override
-    public List<Shipment> findAllByClientId(Long clientId) {
+    public List<Shipment> getSentByClientId(Long clientId) {
         return database.stream()
-                .filter(s -> s.getClient().getId().equals(clientId))
+                .filter(s -> s.getSender().getId().equals(clientId))
+                .toList();
+    }
+
+    @Override
+    public List<Shipment> getReceivedByClientId(Long clientId) {
+        return database.stream()
+                .filter(s -> s.getReceiver().getId().equals(clientId))
                 .toList();
     }
 

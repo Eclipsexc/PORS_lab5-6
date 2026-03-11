@@ -13,7 +13,9 @@ public class Shipment {
 
     private UUID shipmentUUID;
 
-    private Client client;
+    private Client receiver;
+
+    private Client sender;
 
     private Status status;
 

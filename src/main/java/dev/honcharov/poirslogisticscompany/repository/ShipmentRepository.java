@@ -12,7 +12,9 @@ public interface ShipmentRepository {
 
     Optional<Shipment> findByUUID(UUID shipmentUUID);
 
-    List<Shipment> findAllByClientId(Long clientId);
+    List<Shipment> getSentByClientId(Long clientId);
+
+    List<Shipment> getReceivedByClientId(Long clientId);
 
     Shipment save(Shipment shipment);
 }

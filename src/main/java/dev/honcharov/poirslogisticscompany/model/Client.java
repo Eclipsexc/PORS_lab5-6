@@ -21,5 +21,7 @@ public class Client {
 
     private String phoneNumber;
 
-    private List<Shipment> shipments;
+    private List<Shipment> receivedShipments;
+
+    private List<Shipment> sentShipments;
 }

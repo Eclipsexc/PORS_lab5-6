@@ -27,14 +27,14 @@ public class ShipmentServiceImpl implements ShipmentService {
     private final ShipmentMapper shipmentMapper;
 
     @Override
-    public List<ShipmentResponse> findAll() {
+    public List<ShipmentResponse> getAll() {
         return shipmentRepository.findAll().stream()
                 .map(shipmentMapper::toResponse)
                 .toList();
     }
 
     @Override
-    public ShipmentResponse findByUUID(
+    public ShipmentResponse getByUUID(
             UUID shipmentUUID
     ) {
         Shipment shipment = shipmentRepository.findByUUID(shipmentUUID)
@@ -43,10 +43,19 @@ public class ShipmentServiceImpl implements ShipmentService {
     }
 
     @Override
-    public List<ShipmentResponse> findAllByClientId(
+    public List<ShipmentResponse> getSentByClientId(
             Long clientId
     ) {
-        return shipmentRepository.findAllByClientId(clientId).stream()
+        return shipmentRepository.getSentByClientId(clientId).stream()
+                .map(shipmentMapper::toResponse)
+                .toList();
+    }
+
+    @Override
+    public List<ShipmentResponse> getReceivedByClientId(
+            Long clientId
+    ) {
+        return shipmentRepository.getReceivedByClientId(clientId).stream()
                 .map(shipmentMapper::toResponse)
                 .toList();
     }
@@ -55,19 +64,22 @@ public class ShipmentServiceImpl implements ShipmentService {
     public ShipmentResponse create(
             CreateShipmentRequest dto
     ) {
-        Client client = clientRepository.findById(dto.clientId())
-                .orElseThrow(() -> new NotFoundException("Client not found with id: " + dto.clientId()));
+        Client receiver = clientRepository.findById(dto.clientId())
+                .orElseThrow(() -> new NotFoundException("Receiver not found with id: " + dto.clientId()));
+
+        Client sender = clientRepository.findById(dto.clientId())
+                .orElseThrow(() -> new NotFoundException("Sender not found with id: " + dto.clientId()));
 
         Shipment shipment = Shipment.builder()
                 .shipmentUUID(UUID.randomUUID())
-                .client(client)
+                .receiver(receiver)
+                .sender(sender)
                 .status(Status.PENDING)
                 .build();
 
-        client.getShipments().add(shipment);
+        sender.getSentShipments().add(shipment);
 
         List<RouteStop> routeStops = new ArrayList<>();
-
         for (CreateRouteStopRequest rs : dto.routeStops()) {
             Warehouse warehouse = warehouseRepository.findById(rs.warehouseId())
                     .orElseThrow(() -> new NotFoundException("Warehouse not found with id: " + rs.warehouseId()));

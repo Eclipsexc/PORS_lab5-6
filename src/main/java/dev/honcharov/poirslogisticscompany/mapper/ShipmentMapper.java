@@ -36,7 +36,8 @@ public class ShipmentMapper {
 
         return new ShipmentResponse(
                 shipment.getShipmentUUID(),
-                shipment.getClient().getId(),
+                shipment.getReceiver().getId(),
+                shipment.getSender().getId(),
                 shipment.getStatus(),
                 routeResponse,
                 currentWarehouseId,

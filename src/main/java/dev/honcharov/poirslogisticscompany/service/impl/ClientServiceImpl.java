@@ -54,7 +54,8 @@ public class ClientServiceImpl implements ClientService {
                 .firstName(dto.firstName())
                 .lastName(dto.lastName())
                 .phoneNumber(dto.phoneNumber())
-                .shipments(new ArrayList<>())
+                .receivedShipments(new ArrayList<>())
+                .sentShipments(new ArrayList<>())
                 .build();
         return clientMapper.toResponse(clientRepository.save(client));
     }

@@ -8,11 +8,13 @@ import java.util.UUID;
 
 public interface ShipmentService {
 
-    List<ShipmentResponse> findAll();
+    List<ShipmentResponse> getAll();
 
-    ShipmentResponse findByUUID(UUID shipmentUUID);
+    ShipmentResponse getByUUID(UUID shipmentUUID);
 
-    List<ShipmentResponse> findAllByClientId(Long clientId);
+    List<ShipmentResponse> getSentByClientId(Long clientId);
+
+    List<ShipmentResponse> getReceivedByClientId(Long clientId);
 
     ShipmentResponse create(CreateShipmentRequest dto);
 }

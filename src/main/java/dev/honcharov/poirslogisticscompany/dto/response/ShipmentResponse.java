@@ -6,7 +6,8 @@ import java.util.UUID;
 
 public record ShipmentResponse(
         UUID shipmentUUID,
-        Long clientId,
+        Long receiverClientId,
+        Long senderClientId,
         Status status,
         RouteResponse route,
         Long currentWarehouseId,
