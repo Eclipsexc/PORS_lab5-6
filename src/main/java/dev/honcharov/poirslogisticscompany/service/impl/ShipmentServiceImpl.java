@@ -84,7 +84,14 @@ public class ShipmentServiceImpl implements ShipmentService {
             Warehouse warehouse = warehouseRepository.findById(rs.warehouseId())
                     .orElseThrow(() -> new NotFoundException("Warehouse not found with id: " + rs.warehouseId()));
 
-            routeStops.add(new RouteStop(rs.stopOrder(), warehouse));
+            int stopOrder = rs.stopOrder();
+            if (stopOrder == 1) {
+                shipment.setCurrentWarehouse(warehouse);
+            } else if (stopOrder == 2) {
+                shipment.setNextWarehouse(warehouse);
+            }
+
+            routeStops.add(new RouteStop(stopOrder, warehouse));
         }
 
         Route route = Route.builder()
