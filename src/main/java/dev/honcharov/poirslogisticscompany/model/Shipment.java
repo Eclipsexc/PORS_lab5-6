@@ -21,5 +21,7 @@ public class Shipment {
 
     private Warehouse currentWarehouse;
 
-    private Address deliveryAddress;
+    private Transport currentTransport;
+
+    private Warehouse nextWarehouse;
 }

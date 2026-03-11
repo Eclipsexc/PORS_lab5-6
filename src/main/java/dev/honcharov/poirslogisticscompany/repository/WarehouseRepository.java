@@ -12,8 +12,4 @@ public interface WarehouseRepository {
     Optional<Warehouse> findById(Long id);
 
     Warehouse save(Warehouse warehouse);
-
-    void deleteById(Long id);
-
-    boolean existsById(Long id);
 }

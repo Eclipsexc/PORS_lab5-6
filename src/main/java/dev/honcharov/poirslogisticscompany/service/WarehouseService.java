@@ -1,22 +1,15 @@
 package dev.honcharov.poirslogisticscompany.service;
 
-import dev.honcharov.poirslogisticscompany.dto.WarehouseDto;
-import dev.honcharov.poirslogisticscompany.model.Warehouse;
+import dev.honcharov.poirslogisticscompany.dto.request.CreateWarehouseRequest;
+import dev.honcharov.poirslogisticscompany.dto.response.WarehouseResponse;
 
 import java.util.List;
 
 public interface WarehouseService {
 
-    List<Warehouse> findAll();
+    List<WarehouseResponse> findAll();
 
-    Warehouse findById(Long id);
+    WarehouseResponse findById(Long id);
 
-    Warehouse create(WarehouseDto dto);
-
-    Warehouse update(
-            Long id,
-            WarehouseDto dto
-    );
-
-    void delete(Long id);
+    WarehouseResponse create(CreateWarehouseRequest dto);
 }

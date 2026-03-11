@@ -1,9 +1,9 @@
 package dev.honcharov.poirslogisticscompany.service.impl;
 
-import dev.honcharov.poirslogisticscompany.dto.AddressDto;
-import dev.honcharov.poirslogisticscompany.dto.WarehouseDto;
+import dev.honcharov.poirslogisticscompany.dto.request.CreateWarehouseRequest;
+import dev.honcharov.poirslogisticscompany.dto.response.WarehouseResponse;
 import dev.honcharov.poirslogisticscompany.exception.NotFoundException;
-import dev.honcharov.poirslogisticscompany.model.Address;
+import dev.honcharov.poirslogisticscompany.mapper.WarehouseMapper;
 import dev.honcharov.poirslogisticscompany.model.Warehouse;
 import dev.honcharov.poirslogisticscompany.repository.WarehouseRepository;
 import dev.honcharov.poirslogisticscompany.service.WarehouseService;
@@ -17,60 +17,31 @@ import java.util.List;
 public class WarehouseServiceImpl implements WarehouseService {
 
     private final WarehouseRepository warehouseRepository;
+    private final WarehouseMapper warehouseMapper;
 
     @Override
-    public List<Warehouse> findAll() {
-        return warehouseRepository.findAll();
+    public List<WarehouseResponse> findAll() {
+        return warehouseRepository.findAll().stream()
+                .map(warehouseMapper::toResponse)
+                .toList();
     }
 
     @Override
-    public Warehouse findById(
+    public WarehouseResponse findById(
             Long id
     ) {
-        return warehouseRepository.findById(id)
+        Warehouse warehouse = warehouseRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Warehouse not found with id: " + id));
+        return warehouseMapper.toResponse(warehouse);
     }
 
     @Override
-    public Warehouse create(
-            WarehouseDto dto
+    public WarehouseResponse create(
+            CreateWarehouseRequest dto
     ) {
         Warehouse warehouse = Warehouse.builder()
-                .address(mapAddress(dto.address()))
-                .build();
-        return warehouseRepository.save(warehouse);
-    }
-
-    @Override
-    public Warehouse update(
-            Long id,
-            WarehouseDto dto
-    ) {
-        Warehouse existing = findById(id);
-        existing.setAddress(mapAddress(dto.address()));
-        return warehouseRepository.save(existing);
-    }
-
-    @Override
-    public void delete(
-            Long id
-    ) {
-        if (!warehouseRepository.existsById(id)) {
-            throw new NotFoundException("Warehouse not found with id: " + id);
-        }
-        warehouseRepository.deleteById(id);
-    }
-
-    private Address mapAddress(AddressDto dto) {
-        if (dto == null) {
-            return null;
-        }
-        return Address.builder()
-                .country(dto.country())
-                .region(dto.region())
                 .city(dto.city())
-                .street(dto.street())
-                .houseNumber(dto.houseNumber())
                 .build();
+        return warehouseMapper.toResponse(warehouseRepository.save(warehouse));
     }
 }

@@ -1,12 +1,11 @@
 package dev.honcharov.poirslogisticscompany.service.impl;
 
-import dev.honcharov.poirslogisticscompany.dto.AddressDto;
-import dev.honcharov.poirslogisticscompany.dto.ShipmentDto;
+import dev.honcharov.poirslogisticscompany.dto.request.CreateRouteStopRequest;
+import dev.honcharov.poirslogisticscompany.dto.request.CreateShipmentRequest;
+import dev.honcharov.poirslogisticscompany.dto.response.ShipmentResponse;
 import dev.honcharov.poirslogisticscompany.exception.NotFoundException;
-import dev.honcharov.poirslogisticscompany.model.Address;
-import dev.honcharov.poirslogisticscompany.model.Client;
-import dev.honcharov.poirslogisticscompany.model.Shipment;
-import dev.honcharov.poirslogisticscompany.model.Warehouse;
+import dev.honcharov.poirslogisticscompany.mapper.ShipmentMapper;
+import dev.honcharov.poirslogisticscompany.model.*;
 import dev.honcharov.poirslogisticscompany.repository.ClientRepository;
 import dev.honcharov.poirslogisticscompany.repository.ShipmentRepository;
 import dev.honcharov.poirslogisticscompany.repository.WarehouseRepository;
@@ -14,6 +13,7 @@ import dev.honcharov.poirslogisticscompany.service.ShipmentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -24,95 +24,63 @@ public class ShipmentServiceImpl implements ShipmentService {
     private final ShipmentRepository shipmentRepository;
     private final ClientRepository clientRepository;
     private final WarehouseRepository warehouseRepository;
+    private final ShipmentMapper shipmentMapper;
 
     @Override
-    public List<Shipment> findAll() {
-        return shipmentRepository.findAll();
+    public List<ShipmentResponse> findAll() {
+        return shipmentRepository.findAll().stream()
+                .map(shipmentMapper::toResponse)
+                .toList();
     }
 
     @Override
-    public Shipment findByUUID(
+    public ShipmentResponse findByUUID(
             UUID shipmentUUID
     ) {
-        return shipmentRepository.findByUUID(shipmentUUID)
+        Shipment shipment = shipmentRepository.findByUUID(shipmentUUID)
                 .orElseThrow(() -> new NotFoundException("Shipment not found with UUID: " + shipmentUUID));
+        return shipmentMapper.toResponse(shipment);
     }
 
     @Override
-    public List<Shipment> findAllByClientId(
+    public List<ShipmentResponse> findAllByClientId(
             Long clientId
     ) {
-        return shipmentRepository.findAllByClientId(clientId);
+        return shipmentRepository.findAllByClientId(clientId).stream()
+                .map(shipmentMapper::toResponse)
+                .toList();
     }
 
     @Override
-    public Shipment create(
-            ShipmentDto dto
+    public ShipmentResponse create(
+            CreateShipmentRequest dto
     ) {
         Client client = clientRepository.findById(dto.clientId())
                 .orElseThrow(() -> new NotFoundException("Client not found with id: " + dto.clientId()));
-
-        Warehouse currentWarehouse = null;
-        if (dto.currentWarehouseId() != null) {
-            currentWarehouse = warehouseRepository.findById(dto.currentWarehouseId())
-                    .orElseThrow(() -> new NotFoundException("Warehouse not found with id: " + dto.currentWarehouseId()));
-        }
 
         Shipment shipment = Shipment.builder()
                 .shipmentUUID(UUID.randomUUID())
                 .client(client)
                 .status(dto.status())
-                .currentWarehouse(currentWarehouse)
-                .deliveryAddress(mapAddress(dto.deliveryAddress()))
                 .build();
 
-        return shipmentRepository.save(shipment);
-    }
+        client.getShipments().add(shipment);
 
-    @Override
-    public Shipment update(
-            UUID shipmentUUID,
-            ShipmentDto dto
-    ) {
-        Shipment existing = findByUUID(shipmentUUID);
+        List<RouteStop> routeStops = new ArrayList<>();
 
-        Client client = clientRepository.findById(dto.clientId())
-                .orElseThrow(() -> new NotFoundException("Client not found with id: " + dto.clientId()));
+        for (CreateRouteStopRequest rs : dto.routeStops()) {
+            Warehouse warehouse = warehouseRepository.findById(rs.warehouseId())
+                    .orElseThrow(() -> new NotFoundException("Warehouse not found with id: " + rs.warehouseId()));
 
-        Warehouse currentWarehouse = null;
-        if (dto.currentWarehouseId() != null) {
-            currentWarehouse = warehouseRepository.findById(dto.currentWarehouseId())
-                    .orElseThrow(() -> new NotFoundException("Warehouse not found with id: " + dto.currentWarehouseId()));
+            routeStops.add(new RouteStop(rs.stopOrder(), warehouse));
         }
 
-        existing.setClient(client);
-        existing.setStatus(dto.status());
-        existing.setCurrentWarehouse(currentWarehouse);
-        existing.setDeliveryAddress(mapAddress(dto.deliveryAddress()));
-
-        return shipmentRepository.save(existing);
-    }
-
-    @Override
-    public void delete(
-            UUID shipmentUUID
-    ) {
-        if (!shipmentRepository.existsByUUID(shipmentUUID)) {
-            throw new NotFoundException("Shipment not found with UUID: " + shipmentUUID);
-        }
-        shipmentRepository.deleteByUUID(shipmentUUID);
-    }
-
-    private Address mapAddress(AddressDto dto) {
-        if (dto == null) {
-            return null;
-        }
-        return Address.builder()
-                .country(dto.country())
-                .region(dto.region())
-                .city(dto.city())
-                .street(dto.street())
-                .houseNumber(dto.houseNumber())
+        Route route = Route.builder()
+                .shipment(shipment)
+                .stops(routeStops)
                 .build();
+        shipment.setRoute(route);
+
+        return shipmentMapper.toResponse(shipmentRepository.save(shipment));
     }
 }

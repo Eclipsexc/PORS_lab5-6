@@ -14,8 +14,4 @@ public interface ClientRepository {
     Optional<Client> findByEmail(String email);
 
     Client save(Client client);
-
-    void deleteById(Long id);
-
-    boolean existsById(Long id);
 }

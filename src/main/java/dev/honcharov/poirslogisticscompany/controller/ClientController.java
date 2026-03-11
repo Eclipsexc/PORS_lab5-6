@@ -1,8 +1,9 @@
 package dev.honcharov.poirslogisticscompany.controller;
 
-import dev.honcharov.poirslogisticscompany.dto.ClientDto;
-import dev.honcharov.poirslogisticscompany.model.Client;
+import dev.honcharov.poirslogisticscompany.dto.request.CreateClientRequest;
+import dev.honcharov.poirslogisticscompany.dto.response.ClientResponse;
 import dev.honcharov.poirslogisticscompany.service.ClientService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,48 +19,30 @@ public class ClientController {
     private final ClientService clientService;
 
     @GetMapping
-    public ResponseEntity<List<Client>> getAll() {
+    public ResponseEntity<List<ClientResponse>> getAll() {
         return ResponseEntity.ok(clientService.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Client> getById(
+    public ResponseEntity<ClientResponse> getById(
             @PathVariable Long id
     ) {
         return ResponseEntity.ok(clientService.findById(id));
     }
 
     @GetMapping("/{email}")
-    public ResponseEntity<Client> getByEmail(
+    public ResponseEntity<ClientResponse> getByEmail(
             @PathVariable String email
     ) {
         return ResponseEntity.ok(clientService.findByEmail(email));
     }
 
     @PostMapping
-    public ResponseEntity<Client> create(
-            @RequestBody ClientDto dto
+    public ResponseEntity<ClientResponse> create(
+            @RequestBody @Valid CreateClientRequest dto
     ) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(clientService.create(dto));
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<Client> update(
-            @PathVariable Long id,
-            @RequestBody ClientDto dto
-    ) {
-        return ResponseEntity.ok(clientService.update(id, dto));
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(
-            @PathVariable Long id
-    ) {
-        clientService.delete(id);
-        return ResponseEntity
-                .noContent()
-                .build();
     }
 }

@@ -12,8 +12,4 @@ public interface TransportRepository {
     Optional<Transport> findByRegistrationNUmber(String registrationNumber);
 
     Transport save(Transport transport);
-
-    void deleteByRegistrationNumber(String registrationNumber);
-
-    boolean existsByRegistrationNumber(String registrationNumber);
 }

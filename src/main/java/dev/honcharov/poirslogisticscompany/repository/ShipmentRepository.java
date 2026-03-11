@@ -15,8 +15,4 @@ public interface ShipmentRepository {
     List<Shipment> findAllByClientId(Long clientId);
 
     Shipment save(Shipment shipment);
-
-    void deleteByUUID(UUID shipmentUUID);
-
-    boolean existsByUUID(UUID shipmentUUID);
 }

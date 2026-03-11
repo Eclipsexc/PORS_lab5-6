@@ -4,17 +4,20 @@ import dev.honcharov.poirslogisticscompany.model.Client;
 import dev.honcharov.poirslogisticscompany.repository.ClientRepository;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Component
 public class ClientRepositoryInMemory implements ClientRepository {
 
     private List<Client> database;
+    private AtomicLong idSequence;
 
     public ClientRepositoryInMemory() {
-        database = new ArrayList<>();
+        database = new CopyOnWriteArrayList<>();
+        idSequence = new AtomicLong(1);
     }
 
     @Override
@@ -38,23 +41,8 @@ public class ClientRepositoryInMemory implements ClientRepository {
 
     @Override
     public Client save(Client client) {
+        client.setId(idSequence.getAndIncrement());
         database.add(client);
         return client;
-    }
-
-    @Override
-    public void deleteById(Long id) {
-        Client client = database.stream()
-                .filter(c -> c.getId().equals(id))
-                .findFirst()
-                .get();
-
-        database.remove(client);
-    }
-
-    @Override
-    public boolean existsById(Long id) {
-        return database.stream()
-                .anyMatch(c -> c.getId().equals(id));
     }
 }

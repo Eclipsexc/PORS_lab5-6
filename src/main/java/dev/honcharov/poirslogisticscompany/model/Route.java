@@ -13,5 +13,5 @@ public class Route {
 
     private Shipment shipment;
 
-    private List<Warehouse> warehouses;
+    private List<RouteStop> stops;
 }

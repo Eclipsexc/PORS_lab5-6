@@ -11,5 +11,5 @@ public class Warehouse {
 
     private Long id;
 
-    private Address address;
+    private OperatedCities city;
 }

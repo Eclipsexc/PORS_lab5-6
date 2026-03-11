@@ -1,24 +1,17 @@
 package dev.honcharov.poirslogisticscompany.service;
 
-import dev.honcharov.poirslogisticscompany.dto.ClientDto;
-import dev.honcharov.poirslogisticscompany.model.Client;
+import dev.honcharov.poirslogisticscompany.dto.request.CreateClientRequest;
+import dev.honcharov.poirslogisticscompany.dto.response.ClientResponse;
 
 import java.util.List;
 
 public interface ClientService {
 
-    List<Client> findAll();
+    List<ClientResponse> findAll();
 
-    Client findById(Long id);
+    ClientResponse findById(Long id);
 
-    Client findByEmail(String email);
+    ClientResponse findByEmail(String email);
 
-    Client create(ClientDto dto);
-
-    Client update(
-            Long id,
-            ClientDto dto
-    );
-
-    void delete(Long id);
+    ClientResponse create(CreateClientRequest dto);
 }

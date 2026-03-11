@@ -1,8 +1,9 @@
 package dev.honcharov.poirslogisticscompany.controller;
 
-import dev.honcharov.poirslogisticscompany.dto.TransportDto;
-import dev.honcharov.poirslogisticscompany.model.Transport;
+import dev.honcharov.poirslogisticscompany.dto.request.CreateTransportRequest;
+import dev.honcharov.poirslogisticscompany.dto.response.TransportResponse;
 import dev.honcharov.poirslogisticscompany.service.TransportService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,41 +19,23 @@ public class TransportController {
     private final TransportService transportService;
 
     @GetMapping
-    public ResponseEntity<List<Transport>> getAll() {
+    public ResponseEntity<List<TransportResponse>> getAll() {
         return ResponseEntity.ok(transportService.findAll());
     }
 
     @GetMapping("/{registrationNumber}")
-    public ResponseEntity<Transport> getByRegistrationNumber(
+    public ResponseEntity<TransportResponse> getByRegistrationNumber(
             @PathVariable String registrationNumber
     ) {
         return ResponseEntity.ok(transportService.findByRegistrationNumber(registrationNumber));
     }
 
     @PostMapping
-    public ResponseEntity<Transport> create(
-            @RequestBody TransportDto dto
+    public ResponseEntity<TransportResponse> create(
+            @RequestBody @Valid CreateTransportRequest dto
     ) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(transportService.create(dto));
-    }
-
-    @PutMapping("/{registrationNumber}")
-    public ResponseEntity<Transport> update(
-            @PathVariable String registrationNumber,
-            @RequestBody TransportDto dto
-    ) {
-        return ResponseEntity.ok(transportService.update(registrationNumber, dto));
-    }
-
-    @DeleteMapping("/{registrationNumber}")
-    public ResponseEntity<Void> delete(
-            @PathVariable String registrationNumber
-    ) {
-        transportService.delete(registrationNumber);
-        return ResponseEntity
-                .noContent()
-                .build();
     }
 }

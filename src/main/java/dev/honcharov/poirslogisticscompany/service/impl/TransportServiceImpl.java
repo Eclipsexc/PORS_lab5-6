@@ -1,7 +1,9 @@
 package dev.honcharov.poirslogisticscompany.service.impl;
 
-import dev.honcharov.poirslogisticscompany.dto.TransportDto;
+import dev.honcharov.poirslogisticscompany.dto.request.CreateTransportRequest;
+import dev.honcharov.poirslogisticscompany.dto.response.TransportResponse;
 import dev.honcharov.poirslogisticscompany.exception.NotFoundException;
+import dev.honcharov.poirslogisticscompany.mapper.TransportMapper;
 import dev.honcharov.poirslogisticscompany.model.Transport;
 import dev.honcharov.poirslogisticscompany.model.Warehouse;
 import dev.honcharov.poirslogisticscompany.repository.TransportRepository;
@@ -18,66 +20,36 @@ public class TransportServiceImpl implements TransportService {
 
     private final TransportRepository transportRepository;
     private final WarehouseRepository warehouseRepository;
+    private final TransportMapper transportMapper;
 
     @Override
-    public List<Transport> findAll() {
-        return transportRepository.findAll();
+    public List<TransportResponse> findAll() {
+        return transportRepository.findAll().stream()
+                .map(transportMapper::toResponse)
+                .toList();
     }
 
     @Override
-    public Transport findByRegistrationNumber(
+    public TransportResponse findByRegistrationNumber(
             String registrationNumber
     ) {
-        return transportRepository.findByRegistrationNUmber(registrationNumber)
+        Transport transport = transportRepository.findByRegistrationNUmber(registrationNumber)
                 .orElseThrow(() -> new NotFoundException("Transport not found with registration number: " + registrationNumber));
+        return transportMapper.toResponse(transport);
     }
 
     @Override
-    public Transport create(
-            TransportDto dto
+    public TransportResponse create(
+            CreateTransportRequest dto
     ) {
-        Warehouse currentWarehouse = null;
-        if (dto.currentWarehouseId() != null) {
-            currentWarehouse = warehouseRepository.findById(dto.currentWarehouseId())
+        Warehouse currentWarehouse = warehouseRepository.findById(dto.currentWarehouseId())
                     .orElseThrow(() -> new NotFoundException("Warehouse not found with id: " + dto.currentWarehouseId()));
-        }
 
         Transport transport = Transport.builder()
                 .registrationNumber(dto.registrationNumber())
                 .currentWarehouse(currentWarehouse)
-                .type(dto.type())
                 .build();
 
-        return transportRepository.save(transport);
-    }
-
-    @Override
-    public Transport update(
-            String registrationNumber,
-            TransportDto dto
-    ) {
-        Transport existing = findByRegistrationNumber(registrationNumber);
-
-        Warehouse currentWarehouse = null;
-        if (dto.currentWarehouseId() != null) {
-            currentWarehouse = warehouseRepository.findById(dto.currentWarehouseId())
-                    .orElseThrow(() -> new NotFoundException("Warehouse not found with id: " + dto.currentWarehouseId()));
-        }
-
-        existing.setRegistrationNumber(dto.registrationNumber());
-        existing.setCurrentWarehouse(currentWarehouse);
-        existing.setType(dto.type());
-
-        return transportRepository.save(existing);
-    }
-
-    @Override
-    public void delete(
-            String registrationNumber
-    ) {
-        if (!transportRepository.existsByRegistrationNumber(registrationNumber)) {
-            throw new NotFoundException("Transport not found with registration number: " + registrationNumber);
-        }
-        transportRepository.deleteByRegistrationNumber(registrationNumber);
+        return transportMapper.toResponse(transportRepository.save(transport));
     }
 }

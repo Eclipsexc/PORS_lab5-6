@@ -13,5 +13,5 @@ public class Transport {
 
     private Warehouse currentWarehouse;
 
-    private TransportType type;
+    private Shipment currentShipment;
 }
