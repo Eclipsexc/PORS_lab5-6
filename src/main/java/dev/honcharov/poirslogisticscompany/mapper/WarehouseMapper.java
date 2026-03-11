@@ -2,7 +2,6 @@ package dev.honcharov.poirslogisticscompany.mapper;
 
 import dev.honcharov.poirslogisticscompany.dto.response.WarehouseResponse;
 import dev.honcharov.poirslogisticscompany.model.Warehouse;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
