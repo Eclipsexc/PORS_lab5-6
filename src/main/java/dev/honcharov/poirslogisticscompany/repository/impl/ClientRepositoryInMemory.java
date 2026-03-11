@@ -36,13 +36,6 @@ public class ClientRepositoryInMemory implements ClientRepository {
     }
 
     @Override
-    public Optional<Client> findByEmail(String email) {
-        return database.stream()
-                .filter(c -> c.getEmail().equals(email))
-                .findFirst();
-    }
-
-    @Override
     public Client save(Client client) {
         client.setId(idSequence.getAndIncrement());
         database.add(client);

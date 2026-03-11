@@ -37,15 +37,6 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    public ClientResponse findByEmail(
-            String email
-    ) {
-        Client client = clientRepository.findByEmail(email)
-                .orElseThrow(() -> new NotFoundException("Client not found with email: " + email));
-        return clientMapper.toResponse(client);
-    }
-
-    @Override
     public ClientResponse create(
             CreateClientRequest dto
     ) {

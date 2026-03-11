@@ -11,7 +11,5 @@ public interface ClientService {
 
     ClientResponse findById(Long id);
 
-    ClientResponse findByEmail(String email);
-
     ClientResponse create(CreateClientRequest dto);
 }

@@ -30,13 +30,6 @@ public class ClientController {
         return ResponseEntity.ok(clientService.findById(id));
     }
 
-    @GetMapping("/{email}")
-    public ResponseEntity<ClientResponse> getByEmail(
-            @PathVariable String email
-    ) {
-        return ResponseEntity.ok(clientService.findByEmail(email));
-    }
-
     @PostMapping
     public ResponseEntity<ClientResponse> create(
             @RequestBody @Valid CreateClientRequest dto

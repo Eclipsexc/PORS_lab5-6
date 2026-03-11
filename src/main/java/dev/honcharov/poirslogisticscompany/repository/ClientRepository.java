@@ -11,7 +11,5 @@ public interface ClientRepository {
 
     Optional<Client> findById(Long id);
 
-    Optional<Client> findByEmail(String email);
-
     Client save(Client client);
 }
