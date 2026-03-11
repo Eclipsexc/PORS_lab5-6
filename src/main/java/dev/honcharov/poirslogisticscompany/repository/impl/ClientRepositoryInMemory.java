@@ -55,7 +55,8 @@ public class ClientRepositoryInMemory implements ClientRepository {
                 .firstName("Іван")
                 .lastName("Петренко")
                 .phoneNumber("+380501234567")
-                .shipments(new ArrayList<>())
+                .receivedShipments(new ArrayList<>())
+                .sentShipments(new ArrayList<>())
                 .build());
 
         save(Client.builder()
@@ -63,7 +64,8 @@ public class ClientRepositoryInMemory implements ClientRepository {
                 .firstName("Олена")
                 .lastName("Коваленко")
                 .phoneNumber("+380672345678")
-                .shipments(new ArrayList<>())
+                .receivedShipments(new ArrayList<>())
+                .sentShipments(new ArrayList<>())
                 .build());
 
         save(Client.builder()
@@ -71,7 +73,8 @@ public class ClientRepositoryInMemory implements ClientRepository {
                 .firstName("Микола")
                 .lastName("Савченко")
                 .phoneNumber("+380933456789")
-                .shipments(new ArrayList<>())
+                .receivedShipments(new ArrayList<>())
+                .sentShipments(new ArrayList<>())
                 .build());
 
         save(Client.builder()
@@ -79,7 +82,8 @@ public class ClientRepositoryInMemory implements ClientRepository {
                 .firstName("Тетяна")
                 .lastName("Бондаренко")
                 .phoneNumber("+380504567890")
-                .shipments(new ArrayList<>())
+                .receivedShipments(new ArrayList<>())
+                .sentShipments(new ArrayList<>())
                 .build());
 
         save(Client.builder()
@@ -87,7 +91,8 @@ public class ClientRepositoryInMemory implements ClientRepository {
                 .firstName("Андрій")
                 .lastName("Шевченко")
                 .phoneNumber("+380675678901")
-                .shipments(new ArrayList<>())
+                .receivedShipments(new ArrayList<>())
+                .sentShipments(new ArrayList<>())
                 .build());
     }
 }
