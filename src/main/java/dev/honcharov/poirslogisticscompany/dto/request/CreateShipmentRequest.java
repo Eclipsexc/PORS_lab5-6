@@ -1,6 +1,5 @@
 package dev.honcharov.poirslogisticscompany.dto.request;
 
-import dev.honcharov.poirslogisticscompany.model.Status;
 import dev.honcharov.poirslogisticscompany.validation.ConsecutiveStopOrder;
 import dev.honcharov.poirslogisticscompany.validation.RouteStopsReachable;
 import jakarta.validation.Valid;
