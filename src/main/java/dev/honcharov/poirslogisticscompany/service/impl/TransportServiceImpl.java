@@ -30,7 +30,7 @@ public class TransportServiceImpl implements TransportService {
     public TransportResponse findByRegistrationNumber(
             String registrationNumber
     ) {
-        Transport transport = transportRepository.findByRegistrationNUmber(registrationNumber)
+        Transport transport = transportRepository.findByRegistrationNumber(registrationNumber)
                 .orElseThrow(() -> new NotFoundException("Transport not found with registration number: " + registrationNumber));
         return transportMapper.toResponse(transport);
     }

@@ -25,7 +25,7 @@ public class TransportRepositoryInMemory implements TransportRepository {
     }
 
     @Override
-    public Optional<Transport> findByRegistrationNUmber(String registrationNumber) {
+    public Optional<Transport> findByRegistrationNumber(String registrationNumber) {
         return database.stream()
                 .filter(t -> t.getRegistrationNumber().equals(registrationNumber))
                 .findFirst();

@@ -9,7 +9,7 @@ public interface TransportRepository {
 
     List<Transport> findAll();
 
-    Optional<Transport> findByRegistrationNUmber(String registrationNumber);
+    Optional<Transport> findByRegistrationNumber(String registrationNumber);
 
     Transport save(Transport transport);
 }
