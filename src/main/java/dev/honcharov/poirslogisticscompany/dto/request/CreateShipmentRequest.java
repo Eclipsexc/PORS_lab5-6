@@ -10,8 +10,11 @@ import java.util.List;
 @RouteStopsReachable
 public record CreateShipmentRequest(
 
-        @NotNull(message = "Client ID is required")
-        Long clientId,
+        @NotNull(message = "Receiver ID is required")
+        Long receiverClientId,
+
+        @NotNull(message = "Sender ID is required")
+        Long senderClientId,
 
         @NotNull(message = "List of route stops is required")
         @ConsecutiveStopOrder
