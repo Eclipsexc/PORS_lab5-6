@@ -10,11 +10,11 @@ public interface ShipmentService {
 
     List<ShipmentResponse> getAll();
 
-    ShipmentResponse getByUUID(UUID shipmentUUID);
+    ShipmentResponse findByUUID(UUID shipmentUUID);
 
-    List<ShipmentResponse> getSentByClientId(Long clientId);
+    List<ShipmentResponse> findSentByClientId(Long clientId);
 
-    List<ShipmentResponse> getReceivedByClientId(Long clientId);
+    List<ShipmentResponse> findReceivedByClientId(Long clientId);
 
     ShipmentResponse create(CreateShipmentRequest dto);
 }

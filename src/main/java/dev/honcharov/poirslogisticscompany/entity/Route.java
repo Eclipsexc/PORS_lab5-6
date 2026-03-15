@@ -11,7 +11,7 @@ import java.util.List;
 @Builder
 public class Route {
 
-    private Shipment shipment;
+    private Long id;
 
     private List<RouteStop> stops;
 }

@@ -1,6 +1,6 @@
 package dev.honcharov.poirslogisticscompany.dto.response;
 
-import dev.honcharov.poirslogisticscompany.entity.Status;
+import dev.honcharov.poirslogisticscompany.entity.ShipmentStatus;
 
 import java.util.UUID;
 
@@ -8,10 +8,11 @@ public record ShipmentResponse(
         UUID shipmentUUID,
         Long receiverClientId,
         Long senderClientId,
-        Status status,
-        RouteResponse route,
+        ShipmentStatus shipmentStatus,
+        Long routeId,
         Long currentWarehouseId,
         String currentTransportRegistrationNumber,
-        Long nextWarehouseId
+        Long nextWarehouseId,
+        double weightInKg
 ) {
 }

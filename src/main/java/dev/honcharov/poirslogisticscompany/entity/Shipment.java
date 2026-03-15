@@ -17,7 +17,7 @@ public class Shipment {
 
     private Client sender;
 
-    private Status status;
+    private ShipmentStatus shipmentStatus;
 
     private Route route;
 
@@ -26,4 +26,6 @@ public class Shipment {
     private Transport currentTransport;
 
     private Warehouse nextWarehouse;
+
+    private double weightInKg;
 }

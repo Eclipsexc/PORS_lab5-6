@@ -20,29 +20,29 @@ public class ShipmentController {
     private final ShipmentService shipmentService;
 
     @GetMapping
-    public ResponseEntity<List<ShipmentResponse>> getAll() {
+    public ResponseEntity<List<ShipmentResponse>> findAll() {
         return ResponseEntity.ok(shipmentService.getAll());
     }
 
     @GetMapping("/{shipmentUUID}")
-    public ResponseEntity<ShipmentResponse> getByUUID(
+    public ResponseEntity<ShipmentResponse> findByUUID(
             @PathVariable UUID shipmentUUID
     ) {
-        return ResponseEntity.ok(shipmentService.getByUUID(shipmentUUID));
+        return ResponseEntity.ok(shipmentService.findByUUID(shipmentUUID));
     }
 
     @GetMapping("/sent/{clientId}")
-    public ResponseEntity<List<ShipmentResponse>> getSentByClientId(
+    public ResponseEntity<List<ShipmentResponse>> findSentByClientId(
             @PathVariable Long clientId
     ) {
-        return ResponseEntity.ok(shipmentService.getSentByClientId(clientId));
+        return ResponseEntity.ok(shipmentService.findSentByClientId(clientId));
     }
 
     @GetMapping("/received/{clientId}")
-    public ResponseEntity<List<ShipmentResponse>> getReceivedByClientId(
+    public ResponseEntity<List<ShipmentResponse>> findReceivedByClientId(
             @PathVariable Long clientId
     ) {
-        return ResponseEntity.ok(shipmentService.getReceivedByClientId(clientId));
+        return ResponseEntity.ok(shipmentService.findReceivedByClientId(clientId));
     }
 
     @PostMapping

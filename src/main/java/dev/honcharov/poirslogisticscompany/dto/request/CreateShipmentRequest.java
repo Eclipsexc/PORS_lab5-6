@@ -1,14 +1,9 @@
 package dev.honcharov.poirslogisticscompany.dto.request;
 
-import dev.honcharov.poirslogisticscompany.validation.ConsecutiveStopOrder;
-import dev.honcharov.poirslogisticscompany.validation.RouteStopsReachable;
-import jakarta.validation.Valid;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 
-import java.util.List;
-
-@RouteStopsReachable
 public record CreateShipmentRequest(
 
         @NotNull(message = "Receiver ID is required")
@@ -17,9 +12,10 @@ public record CreateShipmentRequest(
         @NotNull(message = "Sender ID is required")
         Long senderId,
 
-        @NotNull(message = "List of route stops is required")
-        @Size(min = 2, message = "Route should include at least 2 stops: start and end")
-        @ConsecutiveStopOrder
-        @Valid
-        List<CreateRouteStopRequest> routeStops
+        @NotNull(message = "Route ID is required")
+        Long routeId,
+
+        @DecimalMin(value = "0.02", message = "Shipments min weight is 0.02 kg")
+        @DecimalMax(value = "1000.0", message = "Shipments max weight is 1000 kg")
+        Double weightInKg
 ) {}

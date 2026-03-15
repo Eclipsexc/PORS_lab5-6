@@ -1,6 +1,6 @@
 package dev.honcharov.poirslogisticscompany.entity;
 
-public enum Status {
+public enum ShipmentStatus {
     PENDING,
     READY_FOR_SHIPMENT,
     IN_TRANSIT,

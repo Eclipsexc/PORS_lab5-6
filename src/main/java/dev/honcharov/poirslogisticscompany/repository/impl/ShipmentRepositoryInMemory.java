@@ -1,6 +1,7 @@
 package dev.honcharov.poirslogisticscompany.repository.impl;
 
 import dev.honcharov.poirslogisticscompany.entity.Shipment;
+import dev.honcharov.poirslogisticscompany.entity.ShipmentStatus;
 import dev.honcharov.poirslogisticscompany.repository.ShipmentRepository;
 import org.springframework.stereotype.Component;
 
@@ -31,16 +32,16 @@ public class ShipmentRepositoryInMemory implements ShipmentRepository {
     }
 
     @Override
-    public List<Shipment> getSentByClientId(Long clientId) {
+    public List<Shipment> findSentByClientId(Long clientId) {
         return database.stream()
                 .filter(s -> s.getSender().getId().equals(clientId))
                 .toList();
     }
 
     @Override
-    public List<Shipment> getReceivedByClientId(Long clientId) {
+    public List<Shipment> findReceivedByClientId(Long clientId) {
         return database.stream()
-                .filter(s -> s.getReceiver().getId().equals(clientId))
+                .filter(s -> s.getReceiver().getId().equals(clientId) && s.getShipmentStatus() == ShipmentStatus.CLOSED)
                 .toList();
     }
 

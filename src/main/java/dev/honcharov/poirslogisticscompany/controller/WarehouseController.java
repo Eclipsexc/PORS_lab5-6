@@ -19,12 +19,12 @@ public class WarehouseController {
     private final WarehouseService warehouseService;
 
     @GetMapping
-    public ResponseEntity<List<WarehouseResponse>> getAll() {
+    public ResponseEntity<List<WarehouseResponse>> findAll() {
         return ResponseEntity.ok(warehouseService.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<WarehouseResponse> getById(
+    public ResponseEntity<WarehouseResponse> findById(
             @PathVariable Long id
     ) {
         return ResponseEntity.ok(warehouseService.findById(id));

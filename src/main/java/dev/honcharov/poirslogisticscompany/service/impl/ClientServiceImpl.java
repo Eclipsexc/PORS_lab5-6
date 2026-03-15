@@ -2,9 +2,9 @@ package dev.honcharov.poirslogisticscompany.service.impl;
 
 import dev.honcharov.poirslogisticscompany.dto.request.CreateClientRequest;
 import dev.honcharov.poirslogisticscompany.dto.response.ClientResponse;
+import dev.honcharov.poirslogisticscompany.entity.Client;
 import dev.honcharov.poirslogisticscompany.exception.NotFoundException;
 import dev.honcharov.poirslogisticscompany.mapper.ClientMapper;
-import dev.honcharov.poirslogisticscompany.entity.Client;
 import dev.honcharov.poirslogisticscompany.repository.ClientRepository;
 import dev.honcharov.poirslogisticscompany.service.ClientService;
 import lombok.RequiredArgsConstructor;

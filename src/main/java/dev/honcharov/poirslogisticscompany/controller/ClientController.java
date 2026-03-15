@@ -19,12 +19,12 @@ public class ClientController {
     private final ClientService clientService;
 
     @GetMapping
-    public ResponseEntity<List<ClientResponse>> getAll() {
+    public ResponseEntity<List<ClientResponse>> findAll() {
         return ResponseEntity.ok(clientService.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ClientResponse> getById(
+    public ResponseEntity<ClientResponse> findById(
             @PathVariable Long id
     ) {
         return ResponseEntity.ok(clientService.findById(id));

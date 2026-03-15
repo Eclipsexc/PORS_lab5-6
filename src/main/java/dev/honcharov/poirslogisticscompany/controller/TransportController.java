@@ -19,12 +19,12 @@ public class TransportController {
     private final TransportService transportService;
 
     @GetMapping
-    public ResponseEntity<List<TransportResponse>> getAll() {
+    public ResponseEntity<List<TransportResponse>> findAll() {
         return ResponseEntity.ok(transportService.findAll());
     }
 
     @GetMapping("/{registrationNumber}")
-    public ResponseEntity<TransportResponse> getByRegistrationNumber(
+    public ResponseEntity<TransportResponse> findByRegistrationNumber(
             @PathVariable String registrationNumber
     ) {
         return ResponseEntity.ok(transportService.findByRegistrationNumber(registrationNumber));

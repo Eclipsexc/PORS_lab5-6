@@ -2,14 +2,15 @@ package dev.honcharov.poirslogisticscompany.service.impl;
 
 import dev.honcharov.poirslogisticscompany.dto.request.CreateTransportRequest;
 import dev.honcharov.poirslogisticscompany.dto.response.TransportResponse;
+import dev.honcharov.poirslogisticscompany.entity.Transport;
 import dev.honcharov.poirslogisticscompany.exception.NotFoundException;
 import dev.honcharov.poirslogisticscompany.mapper.TransportMapper;
-import dev.honcharov.poirslogisticscompany.entity.Transport;
 import dev.honcharov.poirslogisticscompany.repository.TransportRepository;
 import dev.honcharov.poirslogisticscompany.service.TransportService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -41,6 +42,8 @@ public class TransportServiceImpl implements TransportService {
     ) {
         Transport transport = Transport.builder()
                 .registrationNumber(dto.registrationNumber())
+                .overallLoadCapacityInKg(dto.overallLoadCapacityInKg())
+                .currentlyTransportedShipments(new ArrayList<>())
                 .build();
 
         return transportMapper.toResponse(transportRepository.save(transport));

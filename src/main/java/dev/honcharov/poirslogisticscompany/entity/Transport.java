@@ -4,6 +4,8 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 @Builder
@@ -13,5 +15,7 @@ public class Transport {
 
     private Warehouse currentWarehouse;
 
-    private Shipment currentShipment;
+    private List<Shipment> currentlyTransportedShipments;
+
+    private double overallLoadCapacityInKg;
 }
