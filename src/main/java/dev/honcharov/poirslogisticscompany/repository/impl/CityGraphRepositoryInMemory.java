@@ -51,11 +51,11 @@ public class CityGraphRepositoryInMemory implements CityGraphRepository {
         addBidirectionalRoad(OperatedCities.CHERKASY, OperatedCities.POLTAVA, 278);
 
         // MYKOLAYIV
-        addBidirectionalRoad(OperatedCities.MYKOLAYIV, OperatedCities.ODESA, 132);
-        addBidirectionalRoad(OperatedCities.MYKOLAYIV, OperatedCities.KRYVYY_RIH, 224);
+        addBidirectionalRoad(OperatedCities.MYKOLAIV, OperatedCities.ODESA, 132);
+        addBidirectionalRoad(OperatedCities.MYKOLAIV, OperatedCities.KRYVYI_RIH, 224);
 
         // ZAPORIZHIA
-        addBidirectionalRoad(OperatedCities.ZAPORIZHIA, OperatedCities.KRYVYY_RIH, 155);
+        addBidirectionalRoad(OperatedCities.ZAPORIZHIA, OperatedCities.KRYVYI_RIH, 155);
     }
 
     private long roadIdCounter = 1;
