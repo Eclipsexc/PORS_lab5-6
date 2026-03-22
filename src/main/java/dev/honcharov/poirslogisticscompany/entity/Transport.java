@@ -1,10 +1,12 @@
 package dev.honcharov.poirslogisticscompany.entity;
 
+import dev.honcharov.poirslogisticscompany.entity.enums.ShipmentType;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.util.List;
+import java.util.Map;
 
 @Getter
 @Setter
@@ -17,5 +19,5 @@ public class Transport {
 
     private List<Shipment> currentlyTransportedShipments;
 
-    private double overallLoadCapacityInKg;
+    private Map<ShipmentType, Integer> loadCapacity;
 }

@@ -3,12 +3,13 @@ package dev.honcharov.poirslogisticscompany.service.impl;
 import dev.honcharov.poirslogisticscompany.dto.request.CreateShipmentRequest;
 import dev.honcharov.poirslogisticscompany.dto.response.ShipmentResponse;
 import dev.honcharov.poirslogisticscompany.entity.*;
+import dev.honcharov.poirslogisticscompany.entity.enums.ShipmentStatus;
+import dev.honcharov.poirslogisticscompany.exception.InsufficientCapacityException;
 import dev.honcharov.poirslogisticscompany.exception.NotFoundException;
 import dev.honcharov.poirslogisticscompany.mapper.ShipmentMapper;
 import dev.honcharov.poirslogisticscompany.repository.ClientRepository;
 import dev.honcharov.poirslogisticscompany.repository.RouteRepository;
 import dev.honcharov.poirslogisticscompany.repository.ShipmentRepository;
-import dev.honcharov.poirslogisticscompany.repository.WarehouseRepository;
 import dev.honcharov.poirslogisticscompany.service.ShipmentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -22,7 +23,6 @@ public class ShipmentServiceImpl implements ShipmentService {
 
     private final ShipmentRepository shipmentRepository;
     private final ClientRepository clientRepository;
-    private final WarehouseRepository warehouseRepository;
     private final RouteRepository routeRepository;
     private final ShipmentMapper shipmentMapper;
 
@@ -79,6 +79,33 @@ public class ShipmentServiceImpl implements ShipmentService {
                 .findFirst()
                 .get();
 
+        if (!initialWarehouse.getCapacity().containsKey(dto.type())) {
+            throw new InsufficientCapacityException(
+                    "Initial warehouse (id: " + initialWarehouse.getId() + ") cannot accept shipments of type: " + dto.type());
+        }
+
+        long currentCount = shipmentRepository.countByWarehouseIdAndType(initialWarehouse.getId(), dto.type());
+        Integer maxCapacity = initialWarehouse.getCapacity().get(dto.type());
+
+        if (currentCount >= maxCapacity) {
+            throw new InsufficientCapacityException(
+                    "Initial warehouse (id: " + initialWarehouse.getId() + ") is full for shipment type: " + dto.type() +
+                            ". Current: " + currentCount + ", Max: " + maxCapacity);
+        }
+
+        List<Warehouse> otherWarehouses = route.getStops().stream()
+                .filter(rs -> rs.getStopOrder() > 1)
+                .map(RouteStop::getWarehouse)
+                .toList();
+
+        for (Warehouse warehouse : otherWarehouses) {
+            if (!warehouse.getCapacity().containsKey(dto.type())) {
+                throw new InsufficientCapacityException(
+                        "Warehouse (id: " + warehouse.getId() + ") in route cannot accept shipments of type: " + dto.type()
+                );
+            }
+        }
+
         Warehouse nextWarehouse = route.getStops().stream()
                 .filter(rs -> rs.getStopOrder() == 2)
                 .map(RouteStop::getWarehouse)
@@ -93,7 +120,7 @@ public class ShipmentServiceImpl implements ShipmentService {
                 .route(route)
                 .currentWarehouse(initialWarehouse)
                 .nextWarehouse(nextWarehouse)
-                .weightInKg(dto.weightInKg())
+                .type(dto.type())
                 .build();
 
         sender.getSentShipments().add(shipment);

@@ -1,4 +1,4 @@
-package dev.honcharov.poirslogisticscompany.entity;
+package dev.honcharov.poirslogisticscompany.entity.enums;
 
 public enum ShipmentStatus {
     PENDING,

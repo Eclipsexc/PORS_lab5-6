@@ -1,5 +1,7 @@
 package dev.honcharov.poirslogisticscompany.entity;
 
+import dev.honcharov.poirslogisticscompany.entity.enums.ShipmentStatus;
+import dev.honcharov.poirslogisticscompany.entity.enums.ShipmentType;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
@@ -27,5 +29,5 @@ public class Shipment {
 
     private Warehouse nextWarehouse;
 
-    private double weightInKg;
+    private ShipmentType type;
 }

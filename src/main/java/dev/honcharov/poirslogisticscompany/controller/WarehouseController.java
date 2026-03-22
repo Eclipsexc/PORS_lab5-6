@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/v1/api/warehouses")
+@RequestMapping("/api/warehouses")
 @RequiredArgsConstructor
 public class WarehouseController {
 

@@ -10,6 +10,7 @@ import dev.honcharov.poirslogisticscompany.service.WarehouseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -41,6 +42,8 @@ public class WarehouseServiceImpl implements WarehouseService {
     ) {
         Warehouse warehouse = Warehouse.builder()
                 .city(dto.city())
+                .capacity(dto.capacity())
+                .currentShipments(new ArrayList<>())
                 .build();
         return warehouseMapper.toResponse(warehouseRepository.save(warehouse));
     }

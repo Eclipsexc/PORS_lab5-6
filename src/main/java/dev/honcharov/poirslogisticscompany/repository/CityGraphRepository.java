@@ -1,7 +1,7 @@
 package dev.honcharov.poirslogisticscompany.repository;
 
-import dev.honcharov.poirslogisticscompany.entity.OperatedCities;
 import dev.honcharov.poirslogisticscompany.entity.Road;
+import dev.honcharov.poirslogisticscompany.entity.enums.OperatedCities;
 
 import java.util.List;
 import java.util.Map;

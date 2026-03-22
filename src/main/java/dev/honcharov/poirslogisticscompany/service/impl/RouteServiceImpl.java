@@ -5,6 +5,7 @@ import dev.honcharov.poirslogisticscompany.dto.response.RouteResponse;
 import dev.honcharov.poirslogisticscompany.entity.Route;
 import dev.honcharov.poirslogisticscompany.entity.RouteStop;
 import dev.honcharov.poirslogisticscompany.entity.Warehouse;
+import dev.honcharov.poirslogisticscompany.exception.AlreadyExistsException;
 import dev.honcharov.poirslogisticscompany.exception.NotFoundException;
 import dev.honcharov.poirslogisticscompany.mapper.RouteMapper;
 import dev.honcharov.poirslogisticscompany.repository.RouteRepository;
@@ -49,10 +50,44 @@ public class RouteServiceImpl implements RouteService {
                 })
                 .collect(Collectors.toList());
 
+        checkIfRouteUnique(routeStops);
+
         Route route = Route.builder()
                 .stops(routeStops)
                 .build();
 
         return routeMapper.toResponse(routeRepository.save(route));
+    }
+
+    private void checkIfRouteUnique(
+            List<RouteStop> routeStops
+    ) {
+        boolean routeExists = routeRepository.findAll().stream()
+                .anyMatch(existingRoute -> areRoutesIdentical(existingRoute.getStops(), routeStops));
+
+        if (routeExists) {
+            throw new AlreadyExistsException("Route with identical stops already exists");
+        }
+    }
+
+    private boolean areRoutesIdentical(
+            List<RouteStop> route1,
+            List<RouteStop> route2
+    ) {
+        if (route1.size() != route2.size()) {
+            return false;
+        }
+
+        for (int i = 0; i < route1.size(); i++) {
+            RouteStop stop1 = route1.get(i);
+            RouteStop stop2 = route2.get(i);
+
+            if (stop1.getStopOrder() != stop2.getStopOrder() ||
+                !stop1.getWarehouse().getId().equals(stop2.getWarehouse().getId())) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

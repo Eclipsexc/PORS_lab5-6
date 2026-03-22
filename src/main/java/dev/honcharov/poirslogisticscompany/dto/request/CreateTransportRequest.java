@@ -1,9 +1,12 @@
 package dev.honcharov.poirslogisticscompany.dto.request;
 
-import jakarta.validation.constraints.DecimalMax;
-import jakarta.validation.constraints.DecimalMin;
+import dev.honcharov.poirslogisticscompany.entity.enums.ShipmentType;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
+
+import java.util.Map;
 
 public record CreateTransportRequest(
 
@@ -11,7 +14,10 @@ public record CreateTransportRequest(
         @Pattern(regexp = "^[A-Z0-9\\- ]{2,15}$", message = "Invalid registration number format")
         String registrationNumber,
 
-        @DecimalMin(value = "500.00", message = "Min load capacity weight is 500 kg (0.5 tons)")
-        @DecimalMax(value = "25000.0", message = "Mac load capacity weight is 25000 kg (25 tons)")
-        double overallLoadCapacityInKg
+        @NotNull(message = "Load capacity is required")
+        @NotEmpty(message = "Load capacity cannot be empty")
+        Map<ShipmentType, Integer> loadCapacity,
+
+        @NotNull(message = "Current warehouse ID is required")
+        Long currentWarehouseId
 ) {}

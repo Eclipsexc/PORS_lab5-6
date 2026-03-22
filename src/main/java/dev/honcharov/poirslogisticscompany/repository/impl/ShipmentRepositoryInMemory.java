@@ -1,7 +1,8 @@
 package dev.honcharov.poirslogisticscompany.repository.impl;
 
 import dev.honcharov.poirslogisticscompany.entity.Shipment;
-import dev.honcharov.poirslogisticscompany.entity.ShipmentStatus;
+import dev.honcharov.poirslogisticscompany.entity.enums.ShipmentStatus;
+import dev.honcharov.poirslogisticscompany.entity.enums.ShipmentType;
 import dev.honcharov.poirslogisticscompany.repository.ShipmentRepository;
 import org.springframework.stereotype.Component;
 
@@ -49,5 +50,15 @@ public class ShipmentRepositoryInMemory implements ShipmentRepository {
     public Shipment save(Shipment shipment) {
         database.add(shipment);
         return shipment;
+    }
+
+    @Override
+    public long countByWarehouseIdAndType(Long warehouseId, ShipmentType type) {
+        return database.stream()
+                .filter(s -> s.getCurrentWarehouse() != null)
+                .filter(s -> s.getCurrentWarehouse().getId().equals(warehouseId))
+                .filter(s -> s.getType() == type)
+                .filter(s -> s.getShipmentStatus() != ShipmentStatus.CLOSED)
+                .count();
     }
 }

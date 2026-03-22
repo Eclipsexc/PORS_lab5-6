@@ -3,6 +3,7 @@ package dev.honcharov.poirslogisticscompany.service.impl;
 import dev.honcharov.poirslogisticscompany.dto.request.CreateClientRequest;
 import dev.honcharov.poirslogisticscompany.dto.response.ClientResponse;
 import dev.honcharov.poirslogisticscompany.entity.Client;
+import dev.honcharov.poirslogisticscompany.exception.AlreadyExistsException;
 import dev.honcharov.poirslogisticscompany.exception.NotFoundException;
 import dev.honcharov.poirslogisticscompany.mapper.ClientMapper;
 import dev.honcharov.poirslogisticscompany.repository.ClientRepository;
@@ -40,6 +41,11 @@ public class ClientServiceImpl implements ClientService {
     public ClientResponse create(
             CreateClientRequest dto
     ) {
+        clientRepository.findByEmail(dto.email())
+                .ifPresent(client -> {
+                    throw new AlreadyExistsException("Client with email " + dto.email() + " already exists");
+                });
+
         Client client = Client.builder()
                 .email(dto.email())
                 .firstName(dto.firstName())

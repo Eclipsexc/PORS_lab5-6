@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/v1/api/shipments")
+@RequestMapping("/api/shipments")
 @RequiredArgsConstructor
 public class ShipmentController {
 

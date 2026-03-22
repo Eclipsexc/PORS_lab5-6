@@ -1,5 +1,7 @@
 package dev.honcharov.poirslogisticscompany.controller;
 
+import dev.honcharov.poirslogisticscompany.exception.AlreadyExistsException;
+import dev.honcharov.poirslogisticscompany.exception.InsufficientCapacityException;
 import dev.honcharov.poirslogisticscompany.exception.NotFoundException;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
@@ -33,7 +35,7 @@ public class RestExceptionHandler {
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(ConstraintViolationException.class)
-    public ErrorResponse constraintViolation(
+    public ErrorResponse handleConstraintViolationException(
             ConstraintViolationException e
     ) {
         return new ErrorResponse(400, e.getMessage());
@@ -41,7 +43,7 @@ public class RestExceptionHandler {
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ErrorResponse methodArgumentValidation(
+    public ErrorResponse handleMethodArgumentValidationException(
             MethodArgumentNotValidException e
     ) {
         String message = e.getBindingResult()
@@ -51,5 +53,21 @@ public class RestExceptionHandler {
                 .collect(Collectors.joining(", "));
 
         return new ErrorResponse(400, message);
+    }
+
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(AlreadyExistsException.class)
+    public ErrorResponse handleAlreadyExistsException(
+            AlreadyExistsException e
+    ) {
+        return new ErrorResponse(400, e.getMessage());
+    }
+
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(InsufficientCapacityException.class)
+    public ErrorResponse handleInsufficientCapacityException(
+            InsufficientCapacityException e
+    ) {
+        return new ErrorResponse(400, e.getMessage());
     }
 }

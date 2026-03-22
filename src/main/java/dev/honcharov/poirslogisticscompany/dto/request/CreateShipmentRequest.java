@@ -1,7 +1,6 @@
 package dev.honcharov.poirslogisticscompany.dto.request;
 
-import jakarta.validation.constraints.DecimalMax;
-import jakarta.validation.constraints.DecimalMin;
+import dev.honcharov.poirslogisticscompany.entity.enums.ShipmentType;
 import jakarta.validation.constraints.NotNull;
 
 public record CreateShipmentRequest(
@@ -15,7 +14,6 @@ public record CreateShipmentRequest(
         @NotNull(message = "Route ID is required")
         Long routeId,
 
-        @DecimalMin(value = "0.02", message = "Shipments min weight is 0.02 kg")
-        @DecimalMax(value = "1000.0", message = "Shipments max weight is 1000 kg")
-        Double weightInKg
+        @NotNull(message = "Type is required")
+        ShipmentType type
 ) {}

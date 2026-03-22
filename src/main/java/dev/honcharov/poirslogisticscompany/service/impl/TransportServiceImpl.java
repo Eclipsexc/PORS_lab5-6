@@ -3,9 +3,12 @@ package dev.honcharov.poirslogisticscompany.service.impl;
 import dev.honcharov.poirslogisticscompany.dto.request.CreateTransportRequest;
 import dev.honcharov.poirslogisticscompany.dto.response.TransportResponse;
 import dev.honcharov.poirslogisticscompany.entity.Transport;
+import dev.honcharov.poirslogisticscompany.entity.Warehouse;
+import dev.honcharov.poirslogisticscompany.exception.AlreadyExistsException;
 import dev.honcharov.poirslogisticscompany.exception.NotFoundException;
 import dev.honcharov.poirslogisticscompany.mapper.TransportMapper;
 import dev.honcharov.poirslogisticscompany.repository.TransportRepository;
+import dev.honcharov.poirslogisticscompany.repository.WarehouseRepository;
 import dev.honcharov.poirslogisticscompany.service.TransportService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -19,6 +22,7 @@ public class TransportServiceImpl implements TransportService {
 
     private final TransportRepository transportRepository;
     private final TransportMapper transportMapper;
+    private final WarehouseRepository warehouseRepository;
 
     @Override
     public List<TransportResponse> findAll() {
@@ -40,9 +44,18 @@ public class TransportServiceImpl implements TransportService {
     public TransportResponse create(
             CreateTransportRequest dto
     ) {
+        transportRepository.findByRegistrationNumber(dto.registrationNumber())
+                .ifPresent(transport -> {
+                    throw new AlreadyExistsException("Transport with registration number " + dto.registrationNumber() + " already exists");
+                });
+
+        Warehouse warehouse = warehouseRepository.findById(dto.currentWarehouseId())
+                .orElseThrow(() -> new NotFoundException("Warehouse not found with id: " + dto.currentWarehouseId()));
+
         Transport transport = Transport.builder()
                 .registrationNumber(dto.registrationNumber())
-                .overallLoadCapacityInKg(dto.overallLoadCapacityInKg())
+                .loadCapacity(dto.loadCapacity())
+                .currentWarehouse(warehouse)
                 .currentlyTransportedShipments(new ArrayList<>())
                 .build();
 

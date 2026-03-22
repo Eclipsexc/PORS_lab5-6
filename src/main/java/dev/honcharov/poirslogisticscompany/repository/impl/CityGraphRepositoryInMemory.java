@@ -1,7 +1,7 @@
 package dev.honcharov.poirslogisticscompany.repository.impl;
 
-import dev.honcharov.poirslogisticscompany.entity.OperatedCities;
 import dev.honcharov.poirslogisticscompany.entity.Road;
+import dev.honcharov.poirslogisticscompany.entity.enums.OperatedCities;
 import dev.honcharov.poirslogisticscompany.repository.CityGraphRepository;
 import org.springframework.stereotype.Component;
 

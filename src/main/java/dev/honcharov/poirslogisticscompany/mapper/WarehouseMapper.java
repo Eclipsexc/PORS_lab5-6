@@ -9,6 +9,10 @@ public class WarehouseMapper {
 
     public WarehouseResponse toResponse(Warehouse warehouse) {
         if (warehouse == null) return null;
-        return new WarehouseResponse(warehouse.getId(), warehouse.getCity());
+        return new WarehouseResponse(
+                warehouse.getId(),
+                warehouse.getCity(),
+                warehouse.getCapacity()
+        );
     }
 }

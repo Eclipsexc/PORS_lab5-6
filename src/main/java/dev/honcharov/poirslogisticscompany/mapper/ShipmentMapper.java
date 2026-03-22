@@ -29,7 +29,7 @@ public class ShipmentMapper {
                 currentWarehouseId,
                 currentTransportRegistrationNumber,
                 nextWarehouseId,
-                shipment.getWeightInKg()
+                shipment.getType()
         );
     }
 }

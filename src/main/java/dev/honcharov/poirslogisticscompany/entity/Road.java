@@ -1,5 +1,6 @@
 package dev.honcharov.poirslogisticscompany.entity;
 
+import dev.honcharov.poirslogisticscompany.entity.enums.OperatedCities;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;

@@ -1,12 +1,12 @@
 package dev.honcharov.poirslogisticscompany.dto.response;
 
-import java.util.List;
-import java.util.UUID;
+import dev.honcharov.poirslogisticscompany.entity.enums.ShipmentType;
+
+import java.util.Map;
 
 public record TransportResponse(
         String registrationNumber,
         Long currentWarehouseId,
-        List<UUID> currentlyTransportedShipmentsUUID,
-        double overallLoadCapacityInKg
+        Map<ShipmentType, Integer> loadCapacity
 ) {
 }

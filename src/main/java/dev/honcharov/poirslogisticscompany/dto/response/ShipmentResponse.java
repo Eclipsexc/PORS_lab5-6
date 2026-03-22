@@ -1,6 +1,7 @@
 package dev.honcharov.poirslogisticscompany.dto.response;
 
-import dev.honcharov.poirslogisticscompany.entity.ShipmentStatus;
+import dev.honcharov.poirslogisticscompany.entity.enums.ShipmentStatus;
+import dev.honcharov.poirslogisticscompany.entity.enums.ShipmentType;
 
 import java.util.UUID;
 
@@ -13,6 +14,6 @@ public record ShipmentResponse(
         Long currentWarehouseId,
         String currentTransportRegistrationNumber,
         Long nextWarehouseId,
-        double weightInKg
+        ShipmentType type
 ) {
 }

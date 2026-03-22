@@ -1,6 +1,7 @@
 package dev.honcharov.poirslogisticscompany.repository;
 
 import dev.honcharov.poirslogisticscompany.entity.Shipment;
+import dev.honcharov.poirslogisticscompany.entity.enums.ShipmentType;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,4 +18,6 @@ public interface ShipmentRepository {
     List<Shipment> findReceivedByClientId(Long clientId);
 
     Shipment save(Shipment shipment);
+
+    long countByWarehouseIdAndType(Long warehouseId, ShipmentType type);
 }
