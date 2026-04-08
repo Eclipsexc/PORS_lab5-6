@@ -1,15 +1,11 @@
 package dev.honcharov.poirslogisticscompany.repository;
 
 import dev.honcharov.poirslogisticscompany.entity.Transport;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.stereotype.Repository;
 
-import java.util.List;
-import java.util.Optional;
+@Repository
+public interface TransportRepository extends JpaRepository<Transport, String>, JpaSpecificationExecutor<Transport> {
 
-public interface TransportRepository {
-
-    List<Transport> findAll();
-
-    Optional<Transport> findByRegistrationNumber(String registrationNumber);
-
-    Transport save(Transport transport);
 }

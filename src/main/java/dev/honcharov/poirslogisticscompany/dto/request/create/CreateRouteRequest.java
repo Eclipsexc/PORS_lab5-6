@@ -1,4 +1,4 @@
-package dev.honcharov.poirslogisticscompany.dto.request;
+package dev.honcharov.poirslogisticscompany.dto.request.create;
 
 import dev.honcharov.poirslogisticscompany.validation.ConsecutiveStopOrder;
 import jakarta.validation.Valid;

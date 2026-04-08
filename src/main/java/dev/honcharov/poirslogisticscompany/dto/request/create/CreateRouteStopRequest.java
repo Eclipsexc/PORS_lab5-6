@@ -1,4 +1,4 @@
-package dev.honcharov.poirslogisticscompany.dto.request;
+package dev.honcharov.poirslogisticscompany.dto.request.create;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;

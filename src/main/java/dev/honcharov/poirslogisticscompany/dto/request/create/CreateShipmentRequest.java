@@ -1,4 +1,4 @@
-package dev.honcharov.poirslogisticscompany.dto.request;
+package dev.honcharov.poirslogisticscompany.dto.request.create;
 
 import dev.honcharov.poirslogisticscompany.entity.enums.ShipmentType;
 import jakarta.validation.constraints.NotNull;

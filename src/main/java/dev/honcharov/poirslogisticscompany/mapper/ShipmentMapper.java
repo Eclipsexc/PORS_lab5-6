@@ -1,5 +1,6 @@
 package dev.honcharov.poirslogisticscompany.mapper;
 
+import dev.honcharov.poirslogisticscompany.dto.response.ShipmentPositionResponse;
 import dev.honcharov.poirslogisticscompany.dto.response.ShipmentResponse;
 import dev.honcharov.poirslogisticscompany.entity.Shipment;
 import org.springframework.stereotype.Component;
@@ -30,6 +31,15 @@ public class ShipmentMapper {
                 currentTransportRegistrationNumber,
                 nextWarehouseId,
                 shipment.getType()
+        );
+    }
+
+    public ShipmentPositionResponse toShipmentPositionResponse(Shipment shipment) {
+        return new ShipmentPositionResponse(
+                shipment.getCurrentWarehouse() != null ? shipment.getCurrentWarehouse().getId() : null,
+                shipment.getCurrentWarehouse() != null ? shipment.getCurrentWarehouse().getCity() : null,
+                shipment.getCurrentTransport() != null ? shipment.getCurrentTransport().getRegistrationNumber() : null,
+                shipment.getShipmentStatus()
         );
     }
 }

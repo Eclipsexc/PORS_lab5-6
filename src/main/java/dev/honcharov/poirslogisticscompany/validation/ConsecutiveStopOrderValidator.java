@@ -1,6 +1,6 @@
 package dev.honcharov.poirslogisticscompany.validation;
 
-import dev.honcharov.poirslogisticscompany.dto.request.CreateRouteStopRequest;
+import dev.honcharov.poirslogisticscompany.dto.request.create.CreateRouteStopRequest;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 

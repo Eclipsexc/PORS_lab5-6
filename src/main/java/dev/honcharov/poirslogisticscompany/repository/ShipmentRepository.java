@@ -2,22 +2,20 @@ package dev.honcharov.poirslogisticscompany.repository;
 
 import dev.honcharov.poirslogisticscompany.entity.Shipment;
 import dev.honcharov.poirslogisticscompany.entity.enums.ShipmentType;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
-public interface ShipmentRepository {
+@Repository
+public interface ShipmentRepository extends JpaRepository<Shipment, UUID>, JpaSpecificationExecutor<Shipment> {
 
-    List<Shipment> findAll();
+    long countByCurrentWarehouseIdAndType(Long warehouseId, ShipmentType type); 
 
-    Optional<Shipment> findByUUID(UUID shipmentUUID);
+    List<Shipment> findByRouteId(Long routeId);
 
-    List<Shipment> findSentByClientId(Long clientId);
-
-    List<Shipment> findReceivedByClientId(Long clientId);
-
-    Shipment save(Shipment shipment);
-
-    long countByWarehouseIdAndType(Long warehouseId, ShipmentType type);
+    long countBySentAtAfter(LocalDateTime sentAt);
 }
