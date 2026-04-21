@@ -1,0 +1,18 @@
+CREATE TABLE ROUTING_SCHEMA.routes (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY
+);
+
+CREATE TABLE ROUTING_SCHEMA.route_stops (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    stop_order INT NOT NULL,
+    warehouse_id BIGINT NOT NULL,
+    route_id BIGINT NOT NULL,
+    FOREIGN KEY (route_id) REFERENCES ROUTING_SCHEMA.routes(id)
+);
+
+CREATE TABLE ROUTING_SCHEMA.roads (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    city_from VARCHAR(30) NOT NULL,
+    city_to VARCHAR(30) NOT NULL,
+    distance_in_kilometers DOUBLE NOT NULL
+);
