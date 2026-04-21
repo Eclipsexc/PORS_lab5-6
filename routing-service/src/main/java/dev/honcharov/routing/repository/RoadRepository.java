@@ -9,6 +9,4 @@ import java.util.List;
 
 @Repository
 public interface RoadRepository extends JpaRepository<Road, Long> {
-    List<Road> findByFromOrTo(OperatedCities from, OperatedCities to);
-    List<Road> findByFrom(OperatedCities from);
 }
