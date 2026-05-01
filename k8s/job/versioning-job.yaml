@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+    name: versioning
+spec:
+    template:
+        spec:
+            initContainers:
+                -   name: wait-for-postgres
+                    image: postgres:16-alpine
+                    command:
+                        - sh
+                        - -c
+                        - until pg_isready -h postgres -U postgres -d logistic_company; do sleep 2; done
+            containers:
+                -   name: versioning
+                    image: docker.io/library/poirs-logistics-company-versioning:latest
+                    imagePullPolicy: Never
+            restartPolicy: Never
+    backoffLimit: 3
