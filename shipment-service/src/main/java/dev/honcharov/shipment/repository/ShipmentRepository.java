@@ -12,7 +12,12 @@ import java.util.UUID;
 
 @Repository
 public interface ShipmentRepository extends JpaRepository<Shipment, UUID>, JpaSpecificationExecutor<Shipment> {
-    long countByCurrentWarehouseIdAndType(Long currentWarehouseId, ShipmentType type);
+    long countByCurrentWarehouseIdAndType(
+            Long currentWarehouseId,
+            ShipmentType type
+    );
+
     List<Shipment> findByRouteId(Long routeId);
+
     long countBySentAtAfter(LocalDateTime dateTime);
 }

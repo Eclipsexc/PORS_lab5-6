@@ -69,7 +69,10 @@ public class ShipmentController {
     }
 
     @PatchMapping("/{shipmentUUID}/status")
-    public ResponseEntity<Void> updateStatus(@PathVariable UUID shipmentUUID, @RequestBody UpdateShipmentStatus dto) {
+    public ResponseEntity<Void> updateStatus(
+            @PathVariable UUID shipmentUUID,
+            @RequestBody UpdateShipmentStatus dto
+    ) {
         shipmentService.updateStatus(shipmentUUID, dto);
         return ResponseEntity.noContent().build();
     }

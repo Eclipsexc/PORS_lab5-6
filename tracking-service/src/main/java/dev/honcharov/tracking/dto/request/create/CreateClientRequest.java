@@ -10,4 +10,5 @@ public record CreateClientRequest(
         @NotBlank @Size(min = 2, max = 50) String firstName,
         @NotBlank @Size(min = 2, max = 50) String lastName,
         @NotBlank @Size(max = 20) @Pattern(regexp = "\\+?[0-9]{7,15}") String phoneNumber
-) {}
+) {
+}

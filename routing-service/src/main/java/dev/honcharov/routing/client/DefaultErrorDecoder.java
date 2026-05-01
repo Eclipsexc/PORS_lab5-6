@@ -19,7 +19,10 @@ public class DefaultErrorDecoder implements ErrorDecoder {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
-    public Exception decode(String s, Response response) {
+    public Exception decode(
+            String s,
+            Response response
+    ) {
         String message = extractMessage(response);
         return switch (response.status()) {
             case 400 -> new BadRequestException(message);

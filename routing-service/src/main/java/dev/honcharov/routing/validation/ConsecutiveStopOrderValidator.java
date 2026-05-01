@@ -9,7 +9,10 @@ import java.util.List;
 public class ConsecutiveStopOrderValidator implements ConstraintValidator<ConsecutiveStopOrder, List<CreateRouteStopRequest>> {
 
     @Override
-    public boolean isValid(List<CreateRouteStopRequest> stops, ConstraintValidatorContext context) {
+    public boolean isValid(
+            List<CreateRouteStopRequest> stops,
+            ConstraintValidatorContext context
+    ) {
         if (stops == null || stops.isEmpty()) return true;
 
         for (int i = 0; i < stops.size(); i++) {

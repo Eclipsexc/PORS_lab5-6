@@ -1,32 +1,32 @@
 server:
-  port: 8084
+    port: 8084
 
 spring:
-  application:
-    name: tracking-service
+    application:
+        name: tracking-service
 
-  datasource:
-    url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
+    datasource:
+        url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+        driver-class-name: org.h2.Driver
+        username: sa
+        password:
 
-  jpa:
-    hibernate:
-      ddl-auto: create-drop
-    show-sql: false
-    properties:
-      hibernate:
-        format_sql: true
-        default_schema: TRACKING_SCHEMA
+    jpa:
+        hibernate:
+            ddl-auto: create-drop
+        show-sql: false
+        properties:
+            hibernate:
+                format_sql: true
+                default_schema: TRACKING_SCHEMA
 
-  flyway:
-    enabled: false
+    flyway:
+        enabled: false
 
 services:
-  shipment-service:
-    url: http://localhost:8081/api/shipments
-  warehouse-service:
-    url: http://localhost:8082/api/warehouses
-  routing-service:
-    url: http://localhost:8083/api/routes
+    shipment-service:
+        url: http://localhost:8081/api/shipments
+    warehouse-service:
+        url: http://localhost:8082/api/warehouses
+    routing-service:
+        url: http://localhost:8083/api/routes

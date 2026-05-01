@@ -9,4 +9,5 @@ public record WarehouseResponse(
         Long id,
         OperatedCities city,
         Map<ShipmentType, Integer> capacity
-) {}
+) {
+}

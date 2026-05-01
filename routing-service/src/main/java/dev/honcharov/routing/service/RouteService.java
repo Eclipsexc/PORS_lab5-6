@@ -10,9 +10,17 @@ import java.util.List;
 
 public interface RouteService {
     List<RouteResponse> findAll();
-    Page<RouteResponse> findAll(RouteSearchRequest searchRequest, Pageable pageable);
+
+    Page<RouteResponse> findAll(
+            RouteSearchRequest searchRequest,
+            Pageable pageable
+    );
+
     RouteResponse findById(Long id);
+
     RouteResponse create(CreateRouteRequest dto);
+
     void delete(Long id);
+
     RouteResponse optimizeRoute(Long id);
 }

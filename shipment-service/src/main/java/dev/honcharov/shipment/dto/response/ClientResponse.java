@@ -6,4 +6,5 @@ public record ClientResponse(
         String firstName,
         String lastName,
         String phoneNumber
-) {}
+) {
+}

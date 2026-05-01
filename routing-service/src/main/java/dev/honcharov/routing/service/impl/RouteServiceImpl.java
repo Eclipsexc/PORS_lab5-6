@@ -51,7 +51,10 @@ public class RouteServiceImpl implements RouteService {
     }
 
     @Override
-    public Page<RouteResponse> findAll(RouteSearchRequest searchRequest, Pageable pageable) {
+    public Page<RouteResponse> findAll(
+            RouteSearchRequest searchRequest,
+            Pageable pageable
+    ) {
         Specification<Route> spec = specificationBuilder.build(searchRequest);
         return routeRepository.findAll(spec, pageable)
                 .map(routeMapper::toResponse);
@@ -97,7 +100,10 @@ public class RouteServiceImpl implements RouteService {
         }
     }
 
-    private boolean areRoutesIdentical(List<RouteStop> route1, List<RouteStop> route2) {
+    private boolean areRoutesIdentical(
+            List<RouteStop> route1,
+            List<RouteStop> route2
+    ) {
         if (route1.size() != route2.size()) {
             return false;
         }

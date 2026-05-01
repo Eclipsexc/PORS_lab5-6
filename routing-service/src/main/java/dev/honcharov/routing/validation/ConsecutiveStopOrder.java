@@ -13,6 +13,8 @@ import java.lang.annotation.Target;
 @Constraint(validatedBy = ConsecutiveStopOrderValidator.class)
 public @interface ConsecutiveStopOrder {
     String message() default "Stop orders must be consecutive starting from 1";
+
     Class<?>[] groups() default {};
+
     Class<? extends Payload>[] payload() default {};
 }

@@ -8,4 +8,5 @@ public record CreateShipmentRequest(
         @NotNull Long senderId,
         @NotNull Long routeId,
         @NotNull ShipmentType type
-) {}
+) {
+}

@@ -11,9 +11,20 @@ import java.util.List;
 
 public interface ClientService {
     List<ClientResponse> findAll();
-    Page<ClientResponse> findAll(ClientSearchRequest searchRequest, Pageable pageable);
+
+    Page<ClientResponse> findAll(
+            ClientSearchRequest searchRequest,
+            Pageable pageable
+    );
+
     ClientResponse findById(Long id);
+
     ClientResponse create(CreateClientRequest dto);
-    ClientResponse update(Long id, UpdateClientRequest dto);
+
+    ClientResponse update(
+            Long id,
+            UpdateClientRequest dto
+    );
+
     void delete(Long id);
 }

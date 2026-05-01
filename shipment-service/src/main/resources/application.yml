@@ -1,32 +1,32 @@
 server:
-  port: 8081
+    port: 8081
 
 spring:
-  application:
-    name: shipment-service
+    application:
+        name: shipment-service
 
-  datasource:
-    url: jdbc:h2:tcp://localhost:9092/./data/logistics
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
+    datasource:
+        url: jdbc:postgresql://postgres:5432/logistic_company
+        driver-class-name: org.postgresql.Driver
+        username: postgres
+        password: postgres
 
-  jpa:
-    hibernate:
-      ddl-auto: validate
-    show-sql: false
-    properties:
-      hibernate:
-        format_sql: true
-        default_schema: SHIPMENT_SCHEMA
+    jpa:
+        hibernate:
+            ddl-auto: validate
+        show-sql: false
+        properties:
+            hibernate:
+                format_sql: true
+                default_schema: SHIPMENT_SCHEMA
 
-  flyway:
-    enabled: false
+    flyway:
+        enabled: false
 
 services:
-  tracking-service:
-    url: http://localhost:8084/api/clients
-  routing-service:
-    url: http://localhost:8083/api/routes
-  warehouse-service:
-    url: http://localhost:8082/api/warehouses
+    tracking-service:
+        url: http://tracking-service:8084/api/clients
+    routing-service:
+        url: http://routing-service:8083/api/routes
+    warehouse-service:
+        url: http://warehouse-service:8082/api/warehouses

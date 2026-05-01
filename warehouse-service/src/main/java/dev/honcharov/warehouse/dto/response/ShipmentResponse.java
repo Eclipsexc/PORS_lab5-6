@@ -15,4 +15,5 @@ public record ShipmentResponse(
         String currentTransportRegistrationNumber,
         Long nextWarehouseId,
         ShipmentType type
-) {}
+) {
+}

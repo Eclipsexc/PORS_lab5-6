@@ -42,7 +42,10 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    public Page<ClientResponse> findAll(ClientSearchRequest searchRequest, Pageable pageable) {
+    public Page<ClientResponse> findAll(
+            ClientSearchRequest searchRequest,
+            Pageable pageable
+    ) {
         Specification<Client> spec = specificationBuilder.build(searchRequest);
         return clientRepository.findAll(spec, pageable)
                 .map(clientMapper::toResponse);
@@ -73,7 +76,10 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     @Transactional
-    public ClientResponse update(Long id, UpdateClientRequest dto) {
+    public ClientResponse update(
+            Long id,
+            UpdateClientRequest dto
+    ) {
         Client client = clientRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Client not found with id: " + id));
 

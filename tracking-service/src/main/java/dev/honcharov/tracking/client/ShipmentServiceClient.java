@@ -23,6 +23,8 @@ public interface ShipmentServiceClient {
     void arriveToNextWarehouse(@PathVariable UUID shipmentUUID);
 
     @GetMapping("/{shipmentUUID}/assign/{transportRegistrationNumber}")
-    void assignTransport(@PathVariable UUID shipmentUUID,
-                         @PathVariable String transportRegistrationNumber);
+    void assignTransport(
+            @PathVariable UUID shipmentUUID,
+            @PathVariable String transportRegistrationNumber
+    );
 }

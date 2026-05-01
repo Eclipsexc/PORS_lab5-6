@@ -11,7 +11,11 @@ public record ErrorResponse(
         String message,
         String path
 ) {
-    public ErrorResponse(HttpStatus status, String message, String path) {
+    public ErrorResponse(
+            HttpStatus status,
+            String message,
+            String path
+    ) {
         this(LocalDateTime.now(), status.value(), status.getReasonPhrase(), message, path);
     }
 }

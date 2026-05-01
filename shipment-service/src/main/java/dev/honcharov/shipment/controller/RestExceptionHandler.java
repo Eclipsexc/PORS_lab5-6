@@ -17,13 +17,19 @@ public class RestExceptionHandler {
 
     @ResponseStatus(HttpStatus.NOT_FOUND)
     @ExceptionHandler(NotFoundException.class)
-    public ErrorResponse handleNotFoundException(NotFoundException exception, HttpServletRequest request) {
+    public ErrorResponse handleNotFoundException(
+            NotFoundException exception,
+            HttpServletRequest request
+    ) {
         return new ErrorResponse(HttpStatus.NOT_FOUND, exception.getMessage(), request.getRequestURI());
     }
 
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     @ExceptionHandler(Exception.class)
-    public ErrorResponse handleRuntimeException(Exception exception, HttpServletRequest request) {
+    public ErrorResponse handleRuntimeException(
+            Exception exception,
+            HttpServletRequest request
+    ) {
         return new ErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage(), request.getRequestURI());
     }
 
@@ -35,13 +41,19 @@ public class RestExceptionHandler {
             CannotUpdateException.class,
             BadRequestException.class
     })
-    public ErrorResponse badRequestExceptions(RuntimeException e, HttpServletRequest request) {
+    public ErrorResponse badRequestExceptions(
+            RuntimeException e,
+            HttpServletRequest request
+    ) {
         return new ErrorResponse(HttpStatus.BAD_REQUEST, e.getMessage(), request.getRequestURI());
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ErrorResponse handleMethodArgumentValidationException(MethodArgumentNotValidException e, HttpServletRequest request) {
+    public ErrorResponse handleMethodArgumentValidationException(
+            MethodArgumentNotValidException e,
+            HttpServletRequest request
+    ) {
         String message = e.getBindingResult().getFieldErrors().stream()
                 .map(error -> error.getField() + ": " + error.getDefaultMessage())
                 .collect(Collectors.joining(", "));

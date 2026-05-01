@@ -8,4 +8,5 @@ import java.util.Map;
 
 public record UpdateTransportRequest(
         @NotNull @NotEmpty Map<ShipmentType, Integer> loadCapacity
-) {}
+) {
+}

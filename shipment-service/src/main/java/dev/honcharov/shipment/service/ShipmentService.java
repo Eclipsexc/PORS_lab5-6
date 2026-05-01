@@ -13,12 +13,29 @@ import java.util.UUID;
 
 public interface ShipmentService {
     List<ShipmentResponse> getAll();
-    Page<ShipmentResponse> findAll(ShipmentSearchRequest searchRequest, Pageable pageable);
+
+    Page<ShipmentResponse> findAll(
+            ShipmentSearchRequest searchRequest,
+            Pageable pageable
+    );
+
     ShipmentResponse findByUUID(UUID shipmentUUID);
+
     ShipmentPositionResponse getCurrentPosition(UUID shipmentUUID);
+
     ShipmentResponse create(CreateShipmentRequest dto);
-    void updateStatus(UUID shipmentUUID, UpdateShipmentStatus dto);
-    void assignTransport(UUID shipmentUUID, String transportRegistrationNumber);
+
+    void updateStatus(
+            UUID shipmentUUID,
+            UpdateShipmentStatus dto
+    );
+
+    void assignTransport(
+            UUID shipmentUUID,
+            String transportRegistrationNumber
+    );
+
     void arriveToNextWarehouse(UUID shipmentUUID);
+
     void delete(UUID shipmentUUID);
 }

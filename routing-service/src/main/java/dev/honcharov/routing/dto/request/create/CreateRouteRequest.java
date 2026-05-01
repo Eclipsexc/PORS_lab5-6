@@ -11,4 +11,5 @@ public record CreateRouteRequest(
         @Size(min = 2, message = "Route must have at least 2 stops")
         @ConsecutiveStopOrder
         List<CreateRouteStopRequest> routeStops
-) {}
+) {
+}

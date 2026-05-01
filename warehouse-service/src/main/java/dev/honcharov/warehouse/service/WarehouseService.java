@@ -11,9 +11,20 @@ import java.util.List;
 
 public interface WarehouseService {
     List<WarehouseResponse> findAll();
-    Page<WarehouseResponse> findAll(WarehouseSearchRequest searchRequest, Pageable pageable);
+
+    Page<WarehouseResponse> findAll(
+            WarehouseSearchRequest searchRequest,
+            Pageable pageable
+    );
+
     WarehouseResponse findById(Long id);
+
     WarehouseResponse create(CreateWarehouseRequest dto);
-    WarehouseResponse update(Long id, UpdateWarehouseRequest dto);
+
+    WarehouseResponse update(
+            Long id,
+            UpdateWarehouseRequest dto
+    );
+
     void delete(Long id);
 }

@@ -45,7 +45,10 @@ public class TransportServiceImpl implements TransportService {
     }
 
     @Override
-    public Page<TransportResponse> findAll(TransportSearchRequest searchRequest, Pageable pageable) {
+    public Page<TransportResponse> findAll(
+            TransportSearchRequest searchRequest,
+            Pageable pageable
+    ) {
         Specification<Transport> spec = specificationBuilder.build(searchRequest);
         return transportRepository.findAll(spec, pageable)
                 .map(transportMapper::toResponse);
@@ -78,7 +81,10 @@ public class TransportServiceImpl implements TransportService {
 
     @Override
     @Transactional
-    public TransportResponse update(String registrationNumber, UpdateTransportRequest dto) {
+    public TransportResponse update(
+            String registrationNumber,
+            UpdateTransportRequest dto
+    ) {
         Transport transport = transportRepository.findById(registrationNumber)
                 .orElseThrow(() -> new NotFoundException("Transport not found with registration number: " + registrationNumber));
 
@@ -112,7 +118,10 @@ public class TransportServiceImpl implements TransportService {
 
     @Override
     @Transactional
-    public TransportResponse assignShipment(String registrationNumber, UUID shipmentUUID) {
+    public TransportResponse assignShipment(
+            String registrationNumber,
+            UUID shipmentUUID
+    ) {
         Transport transport = transportRepository.findById(registrationNumber)
                 .orElseThrow(() -> new NotFoundException("Transport not found with registration number: " + registrationNumber));
 

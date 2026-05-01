@@ -15,6 +15,9 @@ public record StatisticsResponse(
         List<WarehouseStats> warehouses,
         List<Long> top3Routes
 ) {
-    public record TransportStats(String registrationNumber, Map<ShipmentType, Long> shipmentsByType) {}
-    public record WarehouseStats(Long id, OperatedCities city, Map<ShipmentType, Long> shipmentsByType) {}
+    public record TransportStats(String registrationNumber, Map<ShipmentType, Long> shipmentsByType) {
+    }
+
+    public record WarehouseStats(Long id, OperatedCities city, Map<ShipmentType, Long> shipmentsByType) {
+    }
 }

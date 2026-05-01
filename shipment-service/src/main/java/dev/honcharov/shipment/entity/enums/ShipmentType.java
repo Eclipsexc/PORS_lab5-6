@@ -17,6 +17,13 @@ public enum ShipmentType {
     private final int maxWidthMm;
     private final int maxHeightMm;
 
+    public static double getRatio(
+            ShipmentType source,
+            ShipmentType target
+    ) {
+        return source.calculateEquivalency(target);
+    }
+
     public double getVolumeMm3() {
         return (long) maxLengthMm * maxWidthMm * maxHeightMm;
     }
@@ -24,9 +31,5 @@ public enum ShipmentType {
     public double calculateEquivalency(ShipmentType target) {
         if (this.getVolumeMm3() == 0) return 0;
         return target.getVolumeMm3() / this.getVolumeMm3();
-    }
-
-    public static double getRatio(ShipmentType source, ShipmentType target) {
-        return source.calculateEquivalency(target);
     }
 }

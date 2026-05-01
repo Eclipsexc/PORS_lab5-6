@@ -45,7 +45,10 @@ public class ShipmentServiceImpl implements ShipmentService {
     }
 
     @Override
-    public Page<ShipmentResponse> findAll(ShipmentSearchRequest searchRequest, Pageable pageable) {
+    public Page<ShipmentResponse> findAll(
+            ShipmentSearchRequest searchRequest,
+            Pageable pageable
+    ) {
         Specification<Shipment> spec = specificationBuilder.build(searchRequest);
         return shipmentRepository.findAll(spec, pageable).map(shipmentMapper::toResponse);
     }
@@ -129,7 +132,10 @@ public class ShipmentServiceImpl implements ShipmentService {
 
     @Transactional
     @Override
-    public void updateStatus(UUID shipmentUUID, UpdateShipmentStatus dto) {
+    public void updateStatus(
+            UUID shipmentUUID,
+            UpdateShipmentStatus dto
+    ) {
         Shipment shipment = shipmentRepository.findById(shipmentUUID)
                 .orElseThrow(() -> new NotFoundException("Shipment not found with UUID: " + shipmentUUID));
 
@@ -146,7 +152,10 @@ public class ShipmentServiceImpl implements ShipmentService {
 
     @Transactional
     @Override
-    public void assignTransport(UUID shipmentUUID, String transportRegistrationNumber) {
+    public void assignTransport(
+            UUID shipmentUUID,
+            String transportRegistrationNumber
+    ) {
         Shipment shipment = shipmentRepository.findById(shipmentUUID)
                 .orElseThrow(() -> new NotFoundException("Shipment not found with UUID: " + shipmentUUID));
 
@@ -202,7 +211,7 @@ public class ShipmentServiceImpl implements ShipmentService {
                 .orElseThrow(() -> new NotFoundException("Shipment not found with UUID: " + shipmentUUID));
 
         if (shipment.getShipmentStatus() != ShipmentStatus.PENDING &&
-            shipment.getShipmentStatus() != ShipmentStatus.CLOSED) {
+                shipment.getShipmentStatus() != ShipmentStatus.CLOSED) {
             throw new CannotDeleteException("Only shipments with status PENDING or CLOSED can be deleted");
         }
 

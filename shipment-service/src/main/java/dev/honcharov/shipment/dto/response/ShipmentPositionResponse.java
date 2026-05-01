@@ -6,4 +6,5 @@ public record ShipmentPositionResponse(
         Long currentWarehouseId,
         String currentTransportRegistrationNumber,
         ShipmentStatus status
-) {}
+) {
+}

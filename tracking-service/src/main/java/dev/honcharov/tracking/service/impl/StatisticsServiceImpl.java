@@ -44,7 +44,7 @@ public class StatisticsServiceImpl implements StatisticsService {
         List<StatisticsResponse.WarehouseStats> warehouseStats = allWarehouses.stream()
                 .map(w -> {
                     Map<ShipmentType, Long> shipmentsByType = shipmentServiceClient
-                            .findAll(new ShipmentSearchRequest( null, w.id(), null))
+                            .findAll(new ShipmentSearchRequest(null, w.id(), null))
                             .getContent().stream()
                             .collect(Collectors.groupingBy(ShipmentResponse::type, Collectors.counting()));
                     return new StatisticsResponse.WarehouseStats(w.id(), w.city(), shipmentsByType);

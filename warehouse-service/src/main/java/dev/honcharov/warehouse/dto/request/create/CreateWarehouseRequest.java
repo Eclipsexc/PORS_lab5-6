@@ -10,4 +10,5 @@ import java.util.Map;
 public record CreateWarehouseRequest(
         @NotNull OperatedCities city,
         @NotNull @NotEmpty Map<ShipmentType, Integer> capacity
-) {}
+) {
+}

@@ -18,6 +18,9 @@ import dev.honcharov.warehouse.repository.WarehouseRepository;
 import dev.honcharov.warehouse.repository.specification.WarehouseSpecificationBuilder;
 import dev.honcharov.warehouse.service.WarehouseService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -44,12 +47,16 @@ public class WarehouseServiceImpl implements WarehouseService {
     }
 
     @Override
-    public Page<WarehouseResponse> findAll(WarehouseSearchRequest searchRequest, Pageable pageable) {
+    public Page<WarehouseResponse> findAll(
+            WarehouseSearchRequest searchRequest,
+            Pageable pageable
+    ) {
         Specification<Warehouse> spec = specificationBuilder.build(searchRequest);
         return warehouseRepository.findAll(spec, pageable)
                 .map(warehouseMapper::toResponse);
     }
 
+    @Cacheable(value = "warehouses", key = "#id")
     @Override
     public WarehouseResponse findById(Long id) {
         Warehouse warehouse = warehouseRepository.findById(id)
@@ -59,6 +66,7 @@ public class WarehouseServiceImpl implements WarehouseService {
 
     @Override
     @Transactional
+    @CachePut(value = "warehouses", key = "#result.id")
     public WarehouseResponse create(CreateWarehouseRequest dto) {
         Warehouse warehouse = Warehouse.builder()
                 .city(dto.city())
@@ -69,7 +77,11 @@ public class WarehouseServiceImpl implements WarehouseService {
 
     @Override
     @Transactional
-    public WarehouseResponse update(Long id, UpdateWarehouseRequest dto) {
+    @CachePut(value = "warehouses", key = "#result.id")
+    public WarehouseResponse update(
+            Long id,
+            UpdateWarehouseRequest dto
+    ) {
         Warehouse warehouse = warehouseRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Warehouse not found with id: " + id));
 
@@ -81,6 +93,7 @@ public class WarehouseServiceImpl implements WarehouseService {
 
     @Override
     @Transactional
+    @CacheEvict(value = "warehouses", key = "#id")
     public void delete(Long id) {
         Warehouse warehouse = warehouseRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Warehouse not found with id: " + id));

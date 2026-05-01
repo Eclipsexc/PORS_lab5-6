@@ -12,4 +12,5 @@ public record CreateTransportRequest(
         @NotBlank @Pattern(regexp = "[A-Z0-9\\- ]{2,15}") String registrationNumber,
         @NotNull @NotEmpty Map<ShipmentType, Integer> loadCapacity,
         @NotNull Long currentWarehouseId
-) {}
+) {
+}

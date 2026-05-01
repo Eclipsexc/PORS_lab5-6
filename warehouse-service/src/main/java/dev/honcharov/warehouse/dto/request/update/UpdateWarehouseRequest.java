@@ -8,4 +8,5 @@ import java.util.Map;
 public record UpdateWarehouseRequest(
         OperatedCities city,
         Map<ShipmentType, Integer> capacity
-) {}
+) {
+}

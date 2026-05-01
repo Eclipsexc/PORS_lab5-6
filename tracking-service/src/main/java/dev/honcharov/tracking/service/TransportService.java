@@ -12,11 +12,27 @@ import java.util.UUID;
 
 public interface TransportService {
     List<TransportResponse> findAll();
-    Page<TransportResponse> findAll(TransportSearchRequest searchRequest, Pageable pageable);
+
+    Page<TransportResponse> findAll(
+            TransportSearchRequest searchRequest,
+            Pageable pageable
+    );
+
     TransportResponse findByRegistrationNumber(String registrationNumber);
+
     TransportResponse create(CreateTransportRequest dto);
-    TransportResponse update(String registrationNumber, UpdateTransportRequest dto);
+
+    TransportResponse update(
+            String registrationNumber,
+            UpdateTransportRequest dto
+    );
+
     TransportResponse updateLocation(String registrationNumber);
-    TransportResponse assignShipment(String registrationNumber, UUID shipmentUUID);
+
+    TransportResponse assignShipment(
+            String registrationNumber,
+            UUID shipmentUUID
+    );
+
     void delete(String registrationNumber);
 }

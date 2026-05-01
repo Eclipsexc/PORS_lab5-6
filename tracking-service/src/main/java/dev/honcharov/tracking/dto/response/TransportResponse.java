@@ -8,4 +8,5 @@ public record TransportResponse(
         String registrationNumber,
         Long currentWarehouseId,
         Map<ShipmentType, Integer> loadCapacity
-) {}
+) {
+}

@@ -6,4 +6,5 @@ import jakarta.validation.constraints.NotNull;
 public record CreateRouteStopRequest(
         @Min(1) int stopOrder,
         @NotNull Long warehouseId
-) {}
+) {
+}
