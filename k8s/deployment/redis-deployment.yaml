@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    labels:
+        app: redis
+    name: redis
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            app: redis
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                app: redis
+        spec:
+            containers:
+                -   name: redis
+                    args:
+                        - redis-server
+                        - --appendonly
+                        - "yes"
+                    image: redis:7-alpine
+                    livenessProbe:
+                        exec:
+                            command:
+                                - redis-cli
+                                - ping
+                        failureThreshold: 5
+                        periodSeconds: 10
+                        timeoutSeconds: 5
+                    readinessProbe:
+                        exec:
+                            command:
+                                - redis-cli
+                                - ping
+                        failureThreshold: 5
+                        initialDelaySeconds: 5
+                        periodSeconds: 10
+                        timeoutSeconds: 5
+                    resources:
+                        requests:
+                            memory: "512Mi"
+                            cpu: "500m"
+                        limits:
+                            memory: "1Gi"
+                            cpu: "1000m"
+                    volumeMounts:
+                        -   mountPath: /data
+                            name: redis-data
+            restartPolicy: Always
+            volumes:
+                -   name: redis-data
+                    persistentVolumeClaim:
+                        claimName: redis-data

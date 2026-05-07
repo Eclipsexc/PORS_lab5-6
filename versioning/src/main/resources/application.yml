@@ -1,0 +1,12 @@
+spring:
+    application:
+        name: versioning
+
+    datasource:
+        url: jdbc:postgresql://postgres:5432/logistic_company
+        driver-class-name: org.postgresql.Driver
+        username: postgres
+        password: postgres
+
+    flyway:
+        enabled: false

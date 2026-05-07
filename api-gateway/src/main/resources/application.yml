@@ -1,0 +1,41 @@
+server:
+    port: 8080
+
+spring:
+    application:
+        name: api-gateway
+
+    cloud:
+        gateway:
+            server:
+                webmvc:
+                    routes:
+                        -   id: shipment-service
+                            uri: http://shipment-service:8081
+                            predicates:
+                                - Path=/api/shipments/**
+
+                        -   id: warehouse-service
+                            uri: http://warehouse-service:8082
+                            predicates:
+                                - Path=/api/warehouses/**
+
+                        -   id: routing-service
+                            uri: http://routing-service:8083
+                            predicates:
+                                - Path=/api/routes/**
+
+                        -   id: client-service
+                            uri: http://tracking-service:8084
+                            predicates:
+                                - Path=/api/clients/**
+
+                        -   id: transport-service
+                            uri: http://tracking-service:8084
+                            predicates:
+                                - Path=/api/transports/**
+
+                        -   id: statistics-service
+                            uri: http://tracking-service:8084
+                            predicates:
+                                - Path=/api/statistics/**

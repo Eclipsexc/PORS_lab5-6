@@ -1,0 +1,32 @@
+server:
+    port: 8084
+
+spring:
+    application:
+        name: tracking-service
+
+    datasource:
+        url: jdbc:postgresql://postgres:5432/logistic_company
+        driver-class-name: org.postgresql.Driver
+        username: postgres
+        password: postgres
+
+    jpa:
+        hibernate:
+            ddl-auto: validate
+        show-sql: false
+        properties:
+            hibernate:
+                format_sql: true
+                default_schema: TRACKING_SCHEMA
+
+    flyway:
+        enabled: false
+
+services:
+    shipment-service:
+        url: http://shipment-service:8081/api/shipments
+    warehouse-service:
+        url: http://warehouse-service:8082/api/warehouses
+    routing-service:
+        url: http://routing-service:8083/api/routes
